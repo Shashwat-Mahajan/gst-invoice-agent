@@ -1,0 +1,17 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create env file (names only, no secrets)
+        run: cp backend/.env.example backend/.env
+      - name: Build backend image
+        run: docker build -t gst-backend ./backend
+      - name: Run tests
+        run: docker run --rm --env-file backend/.env -v "$PWD/backend:/app" gst-backend python -m pytest -q tests
