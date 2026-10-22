@@ -1,0 +1,3 @@
+id,invoice_number,supplier_name,supplier_gstin,invoice_date,subtotal_amount,cgst_amount,sgst_amount,igst_amount,total_amount,payment_terms
+59b3abaa-96b3-4c7a-a26a-524b8cb45205,INV-2026-00501,Verma Electronics Pvt Ltd,27AAPFU0939F1ZV,2026-09-12,20000.00,1800.00,1800.00,,23600.00,Net 15 days
+73d76e64-7f59-4984-9211-e3601f52effb,INV-2026-00502,Verma Electronics Pvt Ltd,27AAPFU0939F1ZV,2026-09-12,20000.00,1800.00,1800.00,,23600.00,Net 15 days (confirmed)

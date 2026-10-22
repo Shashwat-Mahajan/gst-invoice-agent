@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# data that must not go public
+*.sql
+backup_*
+uploads/
+benchmark_out*/
+benchmark_data*/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/

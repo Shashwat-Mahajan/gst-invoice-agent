@@ -1,0 +1,6 @@
+services:
+  celery_worker:
+    environment:
+      GROQ_BASE_URL: http://host.docker.internal:9999
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

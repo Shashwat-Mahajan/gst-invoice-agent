@@ -1,0 +1,371 @@
+import csv
+import io
+import uuid
+
+from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, status
+from fastapi.responses import StreamingResponse
+
+from app.api.schemas import InvoiceUploadResponse, InvoiceDetail, InvoiceFieldCorrection
+from app.core.auth import get_current_tenant, require_role
+from app.core.audit import write_audit_log, diff_fields
+from app.core.db import get_db
+from app.core.storage import upload_file
+from app.core.tenancy import TenantContext, scoped_query
+from app.models.invoice import Invoice, InvoiceStatus
+from app.services.tasks import extract_invoice_fields
+from app.services.validation import (
+    validate_gstin_checksum,
+    validate_totals_reconciliation,
+)
+
+router = APIRouter(prefix="/invoices", tags=["invoices"])
+
+ALLOWED_CONTENT_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/jpg"}
+
+
+@router.post(
+    "/upload", response_model=InvoiceUploadResponse, status_code=status.HTTP_201_CREATED
+)
+def upload_invoice(
+    file: UploadFile = File(...),
+    tenant: TenantContext = Depends(get_current_tenant),
+    db=Depends(get_db),
+):
+    if file.content_type not in ALLOWED_CONTENT_TYPES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unsupported file type: {file.content_type}. Allowed: PDF, PNG, JPEG.",
+        )
+
+    file_bytes = file.file.read()
+    invoice_id = str(uuid.uuid4())
+    object_name = f"{tenant.organization_id}/invoices/{invoice_id}/{file.filename}"
+
+    upload_file(
+        object_name=object_name, data=file_bytes, content_type=file.content_type
+    )
+
+    invoice = Invoice(
+        id=invoice_id,
+        organization_id=tenant.organization_id,
+        storage_object_name=object_name,
+        original_filename=file.filename,
+        content_type=file.content_type,
+        status=InvoiceStatus.UPLOADED,
+    )
+    db.add(invoice)
+    db.commit()
+
+    extract_invoice_fields.delay(invoice_id)
+
+    return InvoiceUploadResponse(
+        id=invoice_id,
+        original_filename=file.filename,
+        status=InvoiceStatus.UPLOADED.value,
+        message="Uploaded. Extraction started in the background.",
+    )
+
+
+@router.get("/{invoice_id}", response_model=InvoiceDetail)
+def get_invoice(
+    invoice_id: str,
+    tenant: TenantContext = Depends(get_current_tenant),
+    db=Depends(get_db),
+):
+    invoice = scoped_query(db, Invoice, tenant).filter(Invoice.id == invoice_id).first()
+    if invoice is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
+        )
+    return invoice
+
+
+@router.get("", response_model=list[InvoiceDetail])
+def list_invoices(
+    duplicate_status: str | None = Query(
+        None,
+        description=(
+            "Comma-separated filter on duplicate_status, e.g. "
+            "'exact,near' to see only flagged duplicates, or 'none' to "
+            "exclude them. Omit for no filtering (all statuses included, "
+            "same as before this parameter existed)."
+        ),
+    ),
+    tenant: TenantContext = Depends(get_current_tenant),
+    db=Depends(get_db),
+):
+    query = scoped_query(db, Invoice, tenant)
+    if duplicate_status:
+        requested = [s.strip() for s in duplicate_status.split(",") if s.strip()]
+        valid = {"not_checked", "none", "exact", "near"}
+        invalid = [s for s in requested if s not in valid]
+        if invalid:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Invalid duplicate_status value(s): {invalid}. "
+                f"Valid values: {sorted(valid)}.",
+            )
+        query = query.filter(Invoice.duplicate_status.in_(requested))
+    return query.order_by(Invoice.created_at.desc()).all()
+
+
+@router.patch("/{invoice_id}", response_model=InvoiceDetail)
+def correct_invoice_fields(
+    invoice_id: str,
+    correction: InvoiceFieldCorrection,
+    tenant: TenantContext = Depends(require_role("owner", "accountant")),
+    db=Depends(get_db),
+):
+    """Apply human field corrections. Restricted to owner/accountant --
+    staff/viewer role cannot correct fields, same gate as /approve.
+
+    Only fields explicitly sent by the client are touched (exclude_unset),
+    so omitting a field leaves it as-is rather than nulling it.
+
+    Status transition: EXTRACTED or NEEDS_REVIEW -> REVIEWED. If the
+    invoice is already REVIEWED/APPROVED/EXPORTED, corrections are still
+    applied but the status is NOT rolled back -- revisit this if that's
+    not the policy you want.
+    """
+    invoice = scoped_query(db, Invoice, tenant).filter(Invoice.id == invoice_id).first()
+    if invoice is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
+        )
+
+    incoming = correction.model_dump(exclude_unset=True)
+    if not incoming:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No fields provided to correct.",
+        )
+
+    # line_items arrives as list[LineItem]; the column stores plain JSON,
+    # so normalize to dicts before diffing/assigning.
+    if "line_items" in incoming and incoming["line_items"] is not None:
+        incoming["line_items"] = [
+            item if isinstance(item, dict) else item.model_dump()
+            for item in incoming["line_items"]
+        ]
+
+    before, after = diff_fields(invoice, incoming)
+    if not before:
+        # Client sent identical values -- no-op, no noise audit row.
+        return invoice
+
+    for field, value in after.items():
+        setattr(invoice, field, value)
+
+    # Re-run validation against the now-corrected values. Without this,
+    # gstin_checksum_valid / totals_reconciled would keep displaying the
+    # PRE-correction result (e.g. still "invalid" after the typo is fixed),
+    # which defeats the point of showing those flags at all.
+    new_gstin_valid = validate_gstin_checksum(invoice.supplier_gstin)
+    new_totals_valid = validate_totals_reconciliation(
+        subtotal=invoice.subtotal_amount,
+        cgst=invoice.cgst_amount,
+        sgst=invoice.sgst_amount,
+        igst=invoice.igst_amount,
+        total=invoice.total_amount,
+    )
+    if new_gstin_valid != invoice.gstin_checksum_valid:
+        before["gstin_checksum_valid"] = invoice.gstin_checksum_valid
+        after["gstin_checksum_valid"] = new_gstin_valid
+        invoice.gstin_checksum_valid = new_gstin_valid
+    if new_totals_valid != invoice.totals_reconciled:
+        before["totals_reconciled"] = invoice.totals_reconciled
+        after["totals_reconciled"] = new_totals_valid
+        invoice.totals_reconciled = new_totals_valid
+
+    if invoice.status in (InvoiceStatus.EXTRACTED, InvoiceStatus.NEEDS_REVIEW):
+        status_before = invoice.status.value
+        invoice.status = InvoiceStatus.REVIEWED
+        before["status"] = status_before
+        after["status"] = InvoiceStatus.REVIEWED.value
+
+    write_audit_log(
+        db,
+        organization_id=tenant.organization_id,
+        actor_user_id=tenant.user_id,
+        action="invoice.fields_corrected",
+        entity_type="invoice",
+        entity_id=invoice.id,
+        before_state=before,
+        after_state=after,
+    )
+
+    db.commit()
+    db.refresh(invoice)
+    return invoice
+
+
+@router.post("/{invoice_id}/approve", response_model=InvoiceDetail)
+def approve_invoice(
+    invoice_id: str,
+    tenant: TenantContext = Depends(require_role("owner", "accountant")),
+    db=Depends(get_db),
+):
+    """Restricted to roles that can sign off. GUESSING the role name is
+    "accountant" alongside "owner" -- confirm your real role set.
+
+    Allowed from REVIEWED (went through correction) or EXTRACTED (clean
+    extraction, nothing needed correcting). Any other state is rejected
+    with 409 rather than silently allowing a double-approve.
+    """
+    invoice = scoped_query(db, Invoice, tenant).filter(Invoice.id == invoice_id).first()
+    if invoice is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
+        )
+
+    if invoice.status not in (InvoiceStatus.REVIEWED, InvoiceStatus.EXTRACTED):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Cannot approve invoice in status '{invoice.status.value}'. "
+            f"Expected 'reviewed' or 'extracted'.",
+        )
+
+    # Block approval on a KNOWN failure, but allow "not_checked" through --
+    # that means the field wasn't extracted at all (e.g. no GSTIN on the
+    # invoice), which is different from being wrong, and shouldn't make
+    # the invoice permanently unapprovable.
+    validation_failures = []
+    if invoice.gstin_checksum_valid == "invalid":
+        validation_failures.append("GSTIN checksum is invalid")
+    if invoice.totals_reconciled == "invalid":
+        validation_failures.append("totals do not reconcile")
+    if validation_failures:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Cannot approve: "
+            + "; ".join(validation_failures)
+            + ". Correct the field(s) via PATCH first.",
+        )
+
+    status_before = invoice.status.value
+    invoice.status = InvoiceStatus.APPROVED
+
+    write_audit_log(
+        db,
+        organization_id=tenant.organization_id,
+        actor_user_id=tenant.user_id,
+        action="invoice.approved",
+        entity_type="invoice",
+        entity_id=invoice.id,
+        before_state={"status": status_before},
+        after_state={"status": InvoiceStatus.APPROVED.value},
+    )
+
+    db.commit()
+    db.refresh(invoice)
+    return invoice
+
+
+EXPORT_CSV_COLUMNS = [
+    "id",
+    "invoice_number",
+    "supplier_name",
+    "supplier_gstin",
+    "invoice_date",
+    "subtotal_amount",
+    "cgst_amount",
+    "sgst_amount",
+    "igst_amount",
+    "total_amount",
+    "payment_terms",
+]
+
+
+@router.post("/export")
+def export_invoices(
+    tenant: TenantContext = Depends(require_role("owner", "accountant")),
+    db=Depends(get_db),
+):
+    """
+    Exports every APPROVED invoice in the org as CSV and transitions each
+    one to EXPORTED. Deliberately scoped to APPROVED only -- exporting
+    anything still in NEEDS_REVIEW/EXTRACTED/REVIEWED would mean sending
+    unreviewed or uncorrected data out of the system, which conflicts
+    with the brief's human-review-before-action constraint. This is also
+    the only path that ever moves an invoice into EXPORTED, the last
+    previously-unreachable status in the enum.
+
+    This is a mutating action (changes status, writes audit rows), not a
+    read -- POST, not GET, same reasoning as /approve. Role-gated the
+    same way for the same reason: exporting data outward is an
+    accountant/owner-level action, not something any org member should
+    trigger.
+
+    Tally-format (XML) export is not implemented yet -- CSV only, per
+    the developer's explicit "CSV first" decision. The column set above
+    is a first pass at what's needed for bookkeeping import; revisit
+    once there's a real downstream tool to match columns against.
+
+    If there is nothing to export (no APPROVED invoices), returns an
+    empty CSV (header row only) rather than a 404 -- "nothing to export"
+    is a normal, non-error outcome here.
+    """
+    invoices = (
+        scoped_query(db, Invoice, tenant)
+        .filter(Invoice.status == InvoiceStatus.APPROVED)
+        .order_by(Invoice.created_at.asc())
+        .all()
+    )
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=EXPORT_CSV_COLUMNS)
+    writer.writeheader()
+
+    for invoice in invoices:
+        writer.writerow(
+            {
+                "id": invoice.id,
+                "invoice_number": invoice.invoice_number or "",
+                "supplier_name": invoice.supplier_name or "",
+                "supplier_gstin": invoice.supplier_gstin or "",
+                "invoice_date": (
+                    invoice.invoice_date.isoformat() if invoice.invoice_date else ""
+                ),
+                "subtotal_amount": (
+                    invoice.subtotal_amount
+                    if invoice.subtotal_amount is not None
+                    else ""
+                ),
+                "cgst_amount": (
+                    invoice.cgst_amount if invoice.cgst_amount is not None else ""
+                ),
+                "sgst_amount": (
+                    invoice.sgst_amount if invoice.sgst_amount is not None else ""
+                ),
+                "igst_amount": (
+                    invoice.igst_amount if invoice.igst_amount is not None else ""
+                ),
+                "total_amount": (
+                    invoice.total_amount if invoice.total_amount is not None else ""
+                ),
+                "payment_terms": invoice.payment_terms or "",
+            }
+        )
+
+        status_before = invoice.status.value
+        invoice.status = InvoiceStatus.EXPORTED
+        write_audit_log(
+            db,
+            organization_id=tenant.organization_id,
+            actor_user_id=tenant.user_id,
+            action="invoice.exported",
+            entity_type="invoice",
+            entity_id=invoice.id,
+            before_state={"status": status_before},
+            after_state={"status": InvoiceStatus.EXPORTED.value},
+        )
+
+    db.commit()
+
+    buffer.seek(0)
+    filename = f"invoice_export_{tenant.organization_id}.csv"
+    return StreamingResponse(
+        iter([buffer.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )

@@ -1,0 +1,1708 @@
+100 scored invoices from benchmark_results_after20\results.csv
+
+== supplier_name: 62 wrong of 100
+   inv_030_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=extracted, dup=none)
+      predicted: 'Kapor Enterprises Ltd'
+      truth:     'Kapoor Enterprises Ltd'
+      -> different (similarity 0.98)
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Chopra Textiles LLP'
+      -> missing (nothing extracted)
+   inv_040_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Singh Agencies Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Desai Logistics Ltd'
+      -> missing (nothing extracted)
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kapoor Steel Works Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_043_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kapoor Industries Private Limited'
+      -> missing (nothing extracted)
+   inv_044_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Reddy Industries Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Pillai Steel Works Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_046_L2_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Rao Agencies & Co.'
+      -> missing (nothing extracted)
+   inv_047_L3_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Bose Packaging Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_048_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Desai Foods Ltd'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Iyer Electronics Ltd'
+      -> missing (nothing extracted)
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Iyer Enterprises Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Singh Chemicals Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_052_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Joshi Hardware LLP'
+      -> missing (nothing extracted)
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Mehta Packaging LLP'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Chopra Logistics & Co.'
+      -> missing (nothing extracted)
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kapoor Chemicals LLP'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Sharma Agencies Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Iyer Hardware Ltd'
+      -> missing (nothing extracted)
+   inv_059_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Verma Foods Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_060_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Sharma Electronics Private Limited'
+      -> missing (nothing extracted)
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Gupta Industries & Co.'
+      -> missing (nothing extracted)
+   inv_062_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kulkarni Agencies LLP'
+      -> missing (nothing extracted)
+   inv_063_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Mehta Agencies LLP'
+      -> missing (nothing extracted)
+   inv_064_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Patel Electronics & Co.'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Shah Steel Works Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Joshi Enterprises Ltd'
+      -> missing (nothing extracted)
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Shah Textiles Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_068_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Mehta Enterprises Ltd'
+      -> missing (nothing extracted)
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Joshi Industries Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Chopra Electronics Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_071_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Bose Steel Works & Co.'
+      -> missing (nothing extracted)
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Gupta Plastics Private Limited'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Pillai Chemicals & Co.'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Shah Traders LLP'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kapoor Steel Works Private Limited'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Rao Solutions Private Limited'
+      -> missing (nothing extracted)
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Singh Solutions & Co.'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Reddy Packaging Private Limited'
+      -> missing (nothing extracted)
+   inv_079_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Bose Electronics Ltd'
+      -> missing (nothing extracted)
+   inv_080_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Iyer Packaging Private Limited'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Rao Hardware Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_082_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Shah Plastics Private Limited'
+      -> missing (nothing extracted)
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Singh Agencies Private Limited'
+      -> missing (nothing extracted)
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Rao Chemicals Ltd'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Desai Logistics Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Desai Logistics Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Reddy Enterprises Private Limited'
+      -> missing (nothing extracted)
+   inv_088_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Khan Enterprises Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Verma Agencies Pvt. Ltd.'
+      -> missing (nothing extracted)
+   inv_090_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Gupta Logistics Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Rao Plastics Private Limited'
+      -> missing (nothing extracted)
+   inv_092_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Desai Textiles Ltd'
+      -> missing (nothing extracted)
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: ''
+      truth:     'Khan Plastics Pvt Ltd'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Reddy Enterprises & Co.'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Kulkarni Industries Private Limited'
+      -> missing (nothing extracted)
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Gupta Electronics Private Limited'
+      -> missing (nothing extracted)
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Singh Solutions Ltd'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Iyer Plastics LLP'
+      -> missing (nothing extracted)
+   inv_099_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Reddy Packaging Ltd'
+      -> missing (nothing extracted)
+   inv_100_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=near)
+      predicted: ''
+      truth:     'Desai Foods & Co.'
+      -> missing (nothing extracted)
+
+== supplier_gstin: 36 wrong of 100
+   inv_003_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '29ESUFL9845W1Z5'
+      truth:     '29ESUFJ8645W1ZI'
+      -> 4 character(s) misread  [checksum flag: invalid]
+   inv_006_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '27CWCNH1964Y1Z0'
+      truth:     '27CWCHN1964V1Z0'
+      -> 3 character(s) misread  [checksum flag: invalid]
+   inv_013_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '27LWNRW870P1ZM'
+      truth:     '27UWLRW8270P1ZM'
+      -> wrong length (14 vs 15)  [checksum flag: invalid]
+   inv_014_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '09AAVSH7814R1Z4'
+      truth:     '09NVAVN7814A1Z4'
+      -> 6 character(s) misread  [checksum flag: invalid]
+   inv_024_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '27RSDAV3820F1Z2'
+      truth:     '27RSDAW3920F1Z2'
+      -> 2 character(s) misread (OCR-style)  [checksum flag: invalid]
+   inv_029_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '33MTTJF421051Z4'
+      truth:     '33MTTJF4210S1ZA'
+      -> 2 character(s) misread (OCR-style)  [checksum flag: invalid]
+   inv_033_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=near)
+      predicted: '27AABNP76851Z5'
+      truth:     '27ABSNP1768S1ZI'
+      -> wrong length (14 vs 15)  [checksum flag: invalid]
+   inv_036_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=near)
+      predicted: '27PRLFM5105L1Z0'
+      truth:     '27PRLFM5105L1ZO'
+      -> 1 character(s) misread (OCR-style)  [checksum flag: invalid]
+   inv_037_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '27EKQPS4089A1Z9'
+      truth:     '27KBHNW0897A1Z9'
+      -> 9 character(s) misread  [checksum flag: invalid]
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27VRVWL5179E1Z7'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_040_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27TFBHR7199T1Z4'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27CTMCT8914T1Z0'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27RRTME9032V1ZD'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_052_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27CTFVV2526F1Z7'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '19ACNTR3944G1ZV'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '24DEDNM5555U1ZS'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '19TGULS8609N1ZT'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_059_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '07PSSGK5262K1Z9'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27HKERB9214P1ZL'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_068_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27DSHWG6498H1ZS'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '27LENBC8779O1ZM'
+      truth:     '09LHNVH8180U1ZI'
+      -> 10 character(s) misread  [checksum flag: invalid]
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27AGVEN1260K1ZJ'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27CWKHC1344J1Z1'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27WLNAK6779N1Z9'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '36RLPWE4922L1ZX'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '33CPSEK3965J1ZX'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_080_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27RWFKW9669C1ZN'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '07KVJTD2221P1Z2'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '29MCUNG7039G1ZW'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27MFBNK3836P1ZT'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27CHUWW9954K1ZH'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_088_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27BNTKT6806P1Z2'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27KLCUR0130M1ZL'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27GFJJR2435B1ZS'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27WHAJB7728T1ZI'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '27MVAMV9234E1Z7'
+      -> missing (nothing extracted)  [checksum flag: not_checked]
+
+== invoice_number: 44 wrong of 100
+   inv_003_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'A-27791'
+      truth:     'A-27761'
+      -> 1 character difference
+   inv_013_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '056447'
+      truth:     '058447'
+      -> 1 character difference
+   inv_014_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: 'SI/30140'
+      truth:     'SI/39140'
+      -> 1 character difference
+   inv_029_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'SU97854'
+      truth:     'SI/97854'
+      -> 1 character difference
+   inv_037_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'GST/25-27/3908'
+      truth:     'GST/26-27/39508'
+      -> 4 character difference
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-8951'
+      -> missing (nothing extracted)
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/88653'
+      -> missing (nothing extracted)
+   inv_043_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/10994'
+      -> missing (nothing extracted)
+   inv_044_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: 'Bill'
+      truth:     'INV-2026-33545'
+      -> 12 character difference
+   inv_046_L2_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-26145'
+      -> missing (nothing extracted)
+   inv_047_L3_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-56441'
+      -> missing (nothing extracted)
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-72306'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/16913'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '046255'
+      -> missing (nothing extracted)
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/98955'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/22700'
+      -> missing (nothing extracted)
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/93604'
+      -> missing (nothing extracted)
+   inv_059_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-11726'
+      -> missing (nothing extracted)
+   inv_062_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-69229'
+      -> missing (nothing extracted)
+   inv_063_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '054451'
+      -> missing (nothing extracted)
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/86536'
+      -> missing (nothing extracted)
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-73045'
+      -> missing (nothing extracted)
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'Sy33729'
+      truth:     'SI/33729'
+      -> 1 character difference
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '037577'
+      -> missing (nothing extracted)
+   inv_071_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-84530'
+      -> missing (nothing extracted)
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/73920'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/49808'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-95007'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '091134'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'Dated'
+      truth:     'GST/26-27/93748'
+      -> 11 character difference
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-57432'
+      -> missing (nothing extracted)
+   inv_079_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/26973'
+      -> missing (nothing extracted)
+   inv_082_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/39022'
+      -> missing (nothing extracted)
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-36350'
+      -> missing (nothing extracted)
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-35198'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: 'V-2026-92236'
+      truth:     'INV-2026-92236'
+      -> partial/extra characters
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '085200'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-86299'
+      -> missing (nothing extracted)
+   inv_090_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/6027'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'GST/26-27/38220'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'INV-2026-25920'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '081157'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'SI/42285'
+      -> missing (nothing extracted)
+   inv_099_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'A-1494'
+      -> missing (nothing extracted)
+
+== invoice_date: 64 wrong of 100
+   inv_029_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '2026-05-26'
+      truth:     '2026-06-26'
+      -> different (similarity 0.90)
+   inv_037_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '2025-05-25'
+      truth:     '2026-05-25'
+      -> different (similarity 0.90)
+   inv_038_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=extracted, dup=none)
+      predicted: '2026-01-21'
+      truth:     '2026-07-21'
+      -> different (similarity 0.90)
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-30'
+      -> missing (nothing extracted)
+   inv_040_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-11'
+      -> missing (nothing extracted)
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-19'
+      -> missing (nothing extracted)
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-10-02'
+      -> missing (nothing extracted)
+   inv_043_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-12'
+      -> missing (nothing extracted)
+   inv_044_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-26'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-06'
+      -> missing (nothing extracted)
+   inv_046_L2_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-11'
+      -> missing (nothing extracted)
+   inv_047_L3_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-02'
+      -> missing (nothing extracted)
+   inv_048_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-13'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-24'
+      -> missing (nothing extracted)
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-04'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-20'
+      -> missing (nothing extracted)
+   inv_052_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-02'
+      -> missing (nothing extracted)
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-28'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-13'
+      -> missing (nothing extracted)
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-07'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-27'
+      -> missing (nothing extracted)
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-21'
+      -> missing (nothing extracted)
+   inv_059_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-14'
+      -> missing (nothing extracted)
+   inv_060_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-05'
+      -> missing (nothing extracted)
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-17'
+      -> missing (nothing extracted)
+   inv_062_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-28'
+      -> missing (nothing extracted)
+   inv_063_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-26'
+      -> missing (nothing extracted)
+   inv_064_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-17'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-17'
+      -> missing (nothing extracted)
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-12'
+      -> missing (nothing extracted)
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-14'
+      -> missing (nothing extracted)
+   inv_068_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-12'
+      -> missing (nothing extracted)
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-04'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-05'
+      -> missing (nothing extracted)
+   inv_071_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-24'
+      -> missing (nothing extracted)
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-01'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-30'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-22'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-22'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-18'
+      -> missing (nothing extracted)
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-24'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-10-02'
+      -> missing (nothing extracted)
+   inv_079_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-11'
+      -> missing (nothing extracted)
+   inv_080_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-01'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-05'
+      -> missing (nothing extracted)
+   inv_082_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-09'
+      -> missing (nothing extracted)
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-15'
+      -> missing (nothing extracted)
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-22'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-25'
+      -> missing (nothing extracted)
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-13'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-17'
+      -> missing (nothing extracted)
+   inv_088_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-11'
+      -> missing (nothing extracted)
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-03'
+      -> missing (nothing extracted)
+   inv_090_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-07-30'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-23'
+      -> missing (nothing extracted)
+   inv_092_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-04-16'
+      -> missing (nothing extracted)
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: ''
+      truth:     '2026-09-30'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-13'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-09-05'
+      -> missing (nothing extracted)
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-30'
+      -> missing (nothing extracted)
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-08-05'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-05-05'
+      -> missing (nothing extracted)
+   inv_099_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2026-06-07'
+      -> missing (nothing extracted)
+   inv_100_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=near)
+      predicted: ''
+      truth:     '2026-04-06'
+      -> missing (nothing extracted)
+
+== payment_terms: 52 wrong of 100
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_040_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_043_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Payable within 45 days'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_047_L3_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_052_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Payable within 45 days'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_060_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Payable within 45 days'
+      -> missing (nothing extracted)
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_064_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_068_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_071_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_079_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_080_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Payable within 45 days'
+      -> missing (nothing extracted)
+   inv_088_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Payable within 45 days'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_092_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 15 days'
+      -> missing (nothing extracted)
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Due on receipt'
+      -> missing (nothing extracted)
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '30 days from invoice date'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 60'
+      -> missing (nothing extracted)
+   inv_099_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+   inv_100_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=near)
+      predicted: ''
+      truth:     'Net 30'
+      -> missing (nothing extracted)
+
+== subtotal: 55 wrong of 100
+   inv_006_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '205583.47'
+      truth:     '205593.47'
+      -> off by -10.00
+   inv_018_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '186057.86'
+      truth:     '186657.66'
+      -> off by -599.80
+   inv_024_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '148905.45'
+      truth:     '149905.45'
+      -> off by -1000.00
+   inv_033_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=near)
+      predicted: '408678.26'
+      truth:     '406878.26'
+      -> off by 1800.00
+   inv_037_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '28946.11'
+      truth:     '26946.11'
+      -> off by 2000.00
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '167061.81'
+      -> missing (nothing extracted)
+   inv_040_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '84993.04'
+      -> missing (nothing extracted)
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '119259.68'
+      -> missing (nothing extracted)
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '221656.42'
+      -> missing (nothing extracted)
+   inv_044_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '88328.29'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '15071.18'
+      -> missing (nothing extracted)
+   inv_046_L2_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '39430.28'
+      -> missing (nothing extracted)
+   inv_048_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '171794.84'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '128549.05'
+      -> missing (nothing extracted)
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '56875.00'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '16465.36'
+      -> missing (nothing extracted)
+   inv_052_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '305082.63'
+      -> missing (nothing extracted)
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '116737.86'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '172181.64'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '12049.27'
+      -> missing (nothing extracted)
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '119890.22'
+      -> missing (nothing extracted)
+   inv_060_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '12794.34'
+      -> missing (nothing extracted)
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '58201.21'
+      -> missing (nothing extracted)
+   inv_062_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '17180.64'
+      -> missing (nothing extracted)
+   inv_064_L4_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '190004.57'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2297.26'
+      -> missing (nothing extracted)
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '83971.24'
+      -> missing (nothing extracted)
+   inv_068_L4_scan_pdf_mild.pdf (scan_pdf/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '22875.23'
+      -> missing (nothing extracted)
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '281409.34'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '105420.65'
+      -> missing (nothing extracted)
+   inv_072_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '6999.64'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '25060.35'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '140317.95'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '5327.56'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '183790.23'
+      -> missing (nothing extracted)
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '123991.56'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '87721.73'
+      -> missing (nothing extracted)
+   inv_080_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '35122.71'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '77801.16'
+      -> missing (nothing extracted)
+   inv_082_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '191886.90'
+      -> missing (nothing extracted)
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '203154.69'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '95238.66'
+      -> missing (nothing extracted)
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '31290.70'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '33211.78'
+      -> missing (nothing extracted)
+   inv_088_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '141036.14'
+      -> missing (nothing extracted)
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '118959.92'
+      -> missing (nothing extracted)
+   inv_090_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '58410.48'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '159394.00'
+      -> missing (nothing extracted)
+   inv_092_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '25548.84'
+      -> missing (nothing extracted)
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: ''
+      truth:     '24716.98'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '71086.96'
+      -> missing (nothing extracted)
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '4714.72'
+      -> missing (nothing extracted)
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '84500.10'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '207432.16'
+      -> missing (nothing extracted)
+   inv_100_L4_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=near)
+      predicted: ''
+      truth:     '73873.20'
+      -> missing (nothing extracted)
+
+== cgst: 15 wrong of 100
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '15035.56'
+      -> off by -15026.56
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '1356.41'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '7712.94'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '1481.88'
+      -> missing (nothing extracted)
+   inv_063_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '1081.22'
+      -> off by -1072.22
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: '6.00'
+      truth:     '2856.01'
+      -> off by -2850.01
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '3508.45'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '8419.08'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '12281.04'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '7002.10'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2380.97'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '6.00'
+      truth:     '1992.71'
+      -> off by -1986.71
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '14345.46'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '6.00'
+      truth:     '20664.69'
+      -> off by -20658.69
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '7605.01'
+      -> off by -7596.01
+
+== sgst: 16 wrong of 100
+   inv_039_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '15035.56'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '1356.41'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '7712.94'
+      -> missing (nothing extracted)
+   inv_051_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '1481.88'
+      -> off by -1472.88
+   inv_063_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '1081.22'
+      -> off by -1072.22
+   inv_067_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: '6.00'
+      truth:     '2856.01'
+      -> off by -2850.01
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '3508.45'
+      -> missing (nothing extracted)
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '8419.08'
+      -> missing (nothing extracted)
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '12281.04'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '7002.10'
+      -> missing (nothing extracted)
+   inv_085_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2380.97'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '1992.71'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '14345.46'
+      -> missing (nothing extracted)
+   inv_095_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '6.00'
+      truth:     '20664.69'
+      -> off by -20658.69
+   inv_096_L4_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '282.88'
+      -> missing (nothing extracted)
+   inv_097_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '9.00'
+      truth:     '7605.01'
+      -> off by -7596.01
+
+== igst: 24 wrong of 100
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '33392.71'
+      -> missing (nothing extracted)
+   inv_043_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '18.00'
+      truth:     '15914.30'
+      -> off by -15896.30
+   inv_047_L3_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: '12.00'
+      truth:     '24209.18'
+      -> off by -24197.18
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '21012.81'
+      -> missing (nothing extracted)
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '8609.08'
+      -> missing (nothing extracted)
+   inv_055_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '12.00'
+      truth:     '9581.12'
+      -> off by -9569.12
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '2168.87'
+      -> missing (nothing extracted)
+   inv_059_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '18.00'
+      truth:     '9150.13'
+      -> off by -9132.13
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '10476.22'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '413.51'
+      -> missing (nothing extracted)
+   inv_069_L1_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '78794.62'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '18975.72'
+      -> missing (nothing extracted)
+   inv_071_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '18.00'
+      truth:     '137.85'
+      -> off by -119.85
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '958.96'
+      -> missing (nothing extracted)
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '33082.24'
+      -> missing (nothing extracted)
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '22318.48'
+      -> missing (nothing extracted)
+   inv_079_L3_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: '28.00'
+      truth:     '13974.17'
+      -> off by -13946.17
+   inv_083_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '12.00'
+      truth:     '24780.03'
+      -> off by -24768.03
+   inv_084_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '36567.84'
+      -> missing (nothing extracted)
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '33308.78'
+      -> missing (nothing extracted)
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: ''
+      truth:     '2966.04'
+      -> missing (nothing extracted)
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '12795.65'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '24891.86'
+      -> missing (nothing extracted)
+   inv_099_L3_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '12.00'
+      truth:     '5958.82'
+      -> off by -5946.82
+
+== total: 31 wrong of 100
+   inv_041_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '119259.68'
+      truth:     '152652.39'
+      -> off by -33392.71
+   inv_042_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '248255.19'
+      -> missing (nothing extracted)
+   inv_045_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '15071.18'
+      truth:     '17784.00'
+      -> off by -2712.82
+   inv_046_L2_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '46527.73'
+      -> missing (nothing extracted)
+   inv_049_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '128549.05'
+      truth:     '143974.93'
+      -> off by -15425.88
+   inv_050_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '67112.50'
+      -> missing (nothing extracted)
+   inv_053_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '116737.86'
+      truth:     '137750.67'
+      -> off by -21012.81
+   inv_054_L2_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '180790.72'
+      -> missing (nothing extracted)
+   inv_057_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '12.05'
+      truth:     '14218.14'
+      -> off by -14206.09
+   inv_058_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '141470.46'
+      -> missing (nothing extracted)
+   inv_061_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '58201.21'
+      truth:     '68677.43'
+      -> off by -10476.22
+   inv_062_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '20273.16'
+      -> missing (nothing extracted)
+   inv_065_L1_jpeg_photo_mild.jpg (jpeg_photo/mild, status=needs_review, dup=none)
+      predicted: '2297.26'
+      truth:     '2710.77'
+      -> off by -413.51
+   inv_066_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '94047.78'
+      -> missing (nothing extracted)
+   inv_070_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '124396.37'
+      -> missing (nothing extracted)
+   inv_073_L1_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '25.06'
+      truth:     '32077.25'
+      -> off by -32052.19
+   inv_074_L2_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '157156.11'
+      -> missing (nothing extracted)
+   inv_075_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '6.29'
+      truth:     '6286.52'
+      -> off by -6280.23
+   inv_076_L4_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '216.87'
+      truth:     '216872.47'
+      -> off by -216655.60
+   inv_077_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '123991.56'
+      truth:     '146310.04'
+      -> off by -22318.48
+   inv_078_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '112283.81'
+      -> missing (nothing extracted)
+   inv_081_L1_png_clean.png (png/clean, status=needs_review, dup=none)
+      predicted: '77801.16'
+      truth:     '91805.36'
+      -> off by -14004.20
+   inv_082_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '226426.54'
+      -> missing (nothing extracted)
+   inv_086_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '36923.02'
+      -> missing (nothing extracted)
+   inv_087_L3_scan_pdf_heavy.pdf (scan_pdf/heavy, status=needs_review, dup=none)
+      predicted: '33.21'
+      truth:     '37197.20'
+      -> off by -37163.99
+   inv_089_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: '118959.92'
+      truth:     '152268.70'
+      -> off by -33308.78
+   inv_090_L2_png_mild.png (png/mild, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '68924.36'
+      -> missing (nothing extracted)
+   inv_091_L3_jpeg_photo_heavy.jpg (jpeg_photo/heavy, status=needs_review, dup=none)
+      predicted: '188.08'
+      truth:     '188084.92'
+      -> off by -187896.84
+   inv_093_L1_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=near)
+      predicted: '24716.98'
+      truth:     '27683.02'
+      -> off by -2966.04
+   inv_094_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '83882.61'
+      -> missing (nothing extracted)
+   inv_098_L2_digital_pdf_clean.pdf (digital_pdf/clean, status=needs_review, dup=none)
+      predicted: ''
+      truth:     '232324.02'
+      -> missing (nothing extracted)
+
+GSTIN error types: {'4 character(s) misread': 1, '3 character(s) misread': 1, 'wrong length': 2, '6 character(s) misread': 1, '2 character(s) misread': 2, '1 character(s) misread': 1, '9 character(s) misread': 1, 'missing': 26, '10 character(s) misread': 1}
+
+Duplicate-detector verdicts (every invoice is unique, so only 'none' is correct): {'none': 93, 'near': 7}
+Statuses: {'extracted': 26, 'needs_review': 74}
+
+Wrong invoices (73) and what else was flagged on them. If an invoice is wrong, was sent to review,
+and has dup=none with both flags valid/not_checked, the review gate caught it for some OTHER reason (e.g. confidence):
+   inv_003_L3_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=invalid     totals_flag=valid
+   inv_006_L2_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=invalid     totals_flag=invalid
+   inv_013_L1_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=invalid     totals_flag=valid
+   inv_014_L2_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=invalid     totals_flag=valid
+   inv_018_L2_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_024_L4_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=invalid     totals_flag=invalid
+   inv_029_L1_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=invalid     totals_flag=valid
+   inv_030_L2_digital_pdf_clean.pdf           status=extracted    dup=none        gstin_flag=valid       totals_flag=valid
+   inv_033_L1_scan_pdf_heavy.pdf              status=needs_review dup=near        gstin_flag=invalid     totals_flag=invalid
+   inv_036_L4_scan_pdf_mild.pdf               status=needs_review dup=near        gstin_flag=invalid     totals_flag=valid
+   inv_037_L1_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=invalid     totals_flag=invalid
+   inv_038_L2_scan_pdf_heavy.pdf              status=extracted    dup=none        gstin_flag=valid       totals_flag=valid
+   inv_039_L3_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_040_L4_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_041_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_042_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_043_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_044_L4_scan_pdf_mild.pdf               status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_045_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_046_L2_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_047_L3_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_048_L4_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_049_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_050_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_051_L3_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_052_L4_scan_pdf_mild.pdf               status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_053_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_054_L2_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_055_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=invalid
+   inv_057_L1_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_058_L2_png_mild.png                    status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_059_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=invalid
+   inv_060_L4_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_061_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_062_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_063_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_064_L4_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_065_L1_jpeg_photo_mild.jpg             status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_066_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_067_L3_jpeg_photo_mild.jpg             status=needs_review dup=none        gstin_flag=not_checked totals_flag=invalid
+   inv_068_L4_scan_pdf_mild.pdf               status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_069_L1_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=invalid     totals_flag=not_checked
+   inv_070_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_071_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_072_L4_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_073_L1_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_074_L2_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_075_L3_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_076_L4_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_077_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_078_L2_png_mild.png                    status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_079_L3_jpeg_photo_mild.jpg             status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_080_L4_jpeg_photo_mild.jpg             status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_081_L1_png_clean.png                   status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_082_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_083_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=invalid
+   inv_084_L4_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_085_L1_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_086_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_087_L3_scan_pdf_heavy.pdf              status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_088_L4_jpeg_photo_mild.jpg             status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_089_L1_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_090_L2_png_mild.png                    status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_091_L3_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_092_L4_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_093_L1_digital_pdf_clean.pdf           status=needs_review dup=near        gstin_flag=valid       totals_flag=not_checked
+   inv_094_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_095_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=invalid
+   inv_096_L4_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_097_L1_jpeg_photo_heavy.jpg            status=needs_review dup=none        gstin_flag=not_checked totals_flag=not_checked
+   inv_098_L2_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=not_checked
+   inv_099_L3_digital_pdf_clean.pdf           status=needs_review dup=none        gstin_flag=valid       totals_flag=invalid
+   inv_100_L4_jpeg_photo_mild.jpg             status=needs_review dup=near        gstin_flag=valid       totals_flag=not_checked
+Silent errors (wrong but status 'extracted'): 2
+   inv_030_L2_digital_pdf_clean.pdf (digital_pdf/clean)
+       supplier_name: predicted 'Kapor Enterprises Ltd'  truth 'Kapoor Enterprises Ltd'  -> different (similarity 0.98)
+   inv_038_L2_scan_pdf_heavy.pdf (scan_pdf/heavy)
+       invoice_date: predicted '2026-01-21'  truth '2026-07-21'  -> different (similarity 0.90)
+
+Likely LLM-pass failures (supplier_name AND invoice_date both empty): 61 of 100
+   first inv_039_L3_jpeg_photo_heavy.jpg   last inv_100_L4_jpeg_photo_mild.jpg
+   contiguous ranges (invoice numbers): 39-55, 57-100
+   Scoring only the 39 invoices where the LLM pass worked: 27 fully correct (69%); silent errors among them: 2
