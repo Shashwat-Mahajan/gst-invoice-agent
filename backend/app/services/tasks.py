@@ -21,7 +21,7 @@ from app.services.field_sanitizing import (
 from app.services.llm_quota import LLMQuotaExhausted, MAX_DEFERRALS
 from app.services.llm_verification import verify_fields
 from app.services.ocr_extraction import run_ocr
-from app.services.reprocess_rules import extraction_may_run  # NEW
+from app.services.reprocess_rules import extraction_may_run
 from app.services.validation import (
     validate_gstin_checksum,
     validate_totals_reconciliation,
@@ -125,7 +125,7 @@ def extract_invoice_fields(self, invoice_id: str):
         if invoice is None:
             return {"error": f"invoice {invoice_id} not found"}
 
-        # NEW: a stale or duplicate delivery (e.g. a message redelivered after a worker
+        # a stale or duplicate delivery (e.g. a message redelivered after a worker
         # restart) must never overwrite an invoice that has already finished extraction
         # or holds human work. Legitimate runs always arrive as uploaded/processing:
         # /reprocess sets 'uploaded' first, and a quota requeue stays 'processing'.
@@ -147,7 +147,7 @@ def extract_invoice_fields(self, invoice_id: str):
         # (a JSON column) or it crashes the commit at the very end of this task
         first_page_png = ocr_result.pop("first_page_png", None)
 
-        # NEW: a rerun starts from a blank slate, so values and confidences always come
+        # a rerun starts from a blank slate, so values and confidences always come
         # from the same run. Previously a field this run did not find kept its old value
         # but lost its confidence entry. Placed after OCR so an OCR crash leaves the
         # old data untouched (the except handler below rolls back).
@@ -166,6 +166,7 @@ def extract_invoice_fields(self, invoice_id: str):
         for field_name in (
             "supplier_gstin",
             "invoice_number",
+            "invoice_date",  # NEW (text layer): only digital PDFs produce it; the OCR path never does
             "total_amount",
             "subtotal_amount",
             "cgst_amount",
@@ -210,9 +211,9 @@ def extract_invoice_fields(self, invoice_id: str):
 
         verification_results = {}
         llm_usage: dict = {}
-        llm_attempted = False  # NEW
+        llm_attempted = False
         if fields_needing_verification and first_page_png:
-            llm_attempted = True  # NEW
+            llm_attempted = True
             try:
                 verification_results = verify_fields(
                     first_page_png,
@@ -231,7 +232,7 @@ def extract_invoice_fields(self, invoice_id: str):
                 attempt = self.request.retries
                 if attempt < MAX_DEFERRALS:
                     invoice.status = InvoiceStatus.PROCESSING
-                    invoice.field_confidence = field_confidence  # NEW: keep values and confidences from the same run
+                    invoice.field_confidence = field_confidence  # keep values and confidences from the same run
                     invoice.raw_ocr_output = {
                         "quota_deferred": {
                             "attempt": attempt + 1,
@@ -254,7 +255,7 @@ def extract_invoice_fields(self, invoice_id: str):
                 verification_results = {}
                 ocr_result["verification_error"] = str(verification_exc)
 
-        # NEW: line_items is always requested and [] is a valid answer, so a healthy LLM
+        # line_items is always requested and [] is a valid answer, so a healthy LLM
         # reply is never empty. An empty result means the response was empty, unparseable
         # or refused. Record it instead of treating it as a clean success.
         if (
@@ -355,7 +356,7 @@ def extract_invoice_fields(self, invoice_id: str):
                 or missing_core
                 or buyer_gstin_dropped
                 or "verification_error"
-                in ocr_result  # NEW: a failed LLM pass is never auto-accepted
+                in ocr_result  # a failed LLM pass is never auto-accepted
             )
             else InvoiceStatus.EXTRACTED
         )

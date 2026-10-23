@@ -4,6 +4,9 @@ raw text/bbox detection plus simple heuristic field parsing (regex for
 GSTIN pattern, keyword proximity for totals, etc). This is intentionally
 naive; Phase 2 replaces the heuristic parsing with the confidence-gated
 LLM verification pass for low-confidence fields, per the accuracy plan.
+
+NEW: digital PDFs with a trustworthy text layer skip OCR entirely and are parsed
+from their exact text (see text_layer.py).
 """
 
 import re
@@ -14,9 +17,19 @@ from paddleocr import PaddleOCR
 from PIL import Image
 from pdf2image import convert_from_bytes
 
-from app.services.validation import validate_gstin_checksum
+from app.services.field_sanitizing import safe_decimal  # NEW
+from app.services.text_layer import extract_text_layer, find_invoice_date  # NEW
+from app.services.validation import (  # CHANGED
+    validate_gstin_checksum,
+    validate_totals_reconciliation,
+)
 
 _ocr_engine: PaddleOCR | None = None
+
+# NEW: confidence given to a value read from an exact text layer AND confirmed
+# (amounts: subtotal + taxes = total). Above any LLM-verification threshold, so the
+# LLM is not asked about it and cannot overwrite it.
+EXACT_TEXT_CONFIDENCE = 0.99
 
 GSTIN_PATTERN = re.compile(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]\b")
 # Used only against the whitespace-collapsed fallback text. Removing the spaces can glue the GSTIN onto the
@@ -164,6 +177,31 @@ def _file_to_images(file_bytes: bytes, content_type: str) -> list[Image.Image]:
     return [Image.open(BytesIO(file_bytes)).convert("RGB")]
 
 
+# NEW
+def _run_text_layer(file_bytes: bytes, layer: list[list[str]]) -> dict:
+    """Digital PDF: exact text instead of OCR. Same return shape as run_ocr. Only page 1 is
+    rendered (it is the only page the LLM pass looks at)."""
+    pages = [
+        {"lines": [{"text": ln, "confidence": 1.0, "bbox": []} for ln in page_lines]}
+        for page_lines in layer
+    ]
+    all_text_lines = [(ln, 1.0) for page_lines in layer for ln in page_lines]
+    extracted = _heuristic_extract(all_text_lines, exact=True)
+
+    first_page_png = None
+    first = convert_from_bytes(file_bytes, first_page=1, last_page=1)
+    if first:
+        buf = BytesIO()
+        first[0].save(buf, format="PNG")
+        first_page_png = buf.getvalue()
+    return {
+        "pages": pages,
+        "extracted": extracted,
+        "first_page_png": first_page_png,
+        "text_source": "pdf_text_layer",
+    }
+
+
 def run_ocr(file_bytes: bytes, content_type: str) -> dict:
     """
     Returns raw OCR output: full text lines with confidence scores,
@@ -173,6 +211,12 @@ def run_ocr(file_bytes: bytes, content_type: str) -> dict:
         "extracted": {field_name: {"value": ..., "confidence": float}, ...}
     }
     """
+    # NEW: digital PDFs use their exact text layer; anything else falls through to OCR
+    if content_type == "application/pdf":
+        layer = extract_text_layer(file_bytes)
+        if layer is not None:
+            return _run_text_layer(file_bytes, layer)
+
     engine = get_ocr_engine()
     images = _file_to_images(file_bytes, content_type)
 
@@ -251,13 +295,52 @@ def _extract_gstins(full_text: str) -> tuple[str | None, list[str]]:
     return (supplier[0] if supplier else None), list(dict.fromkeys(buyer))
 
 
-def _heuristic_extract(text_lines: list[tuple[str, float]]) -> dict:
+# NEW
+def _apply_exact_confidence(extracted: dict) -> None:
+    """Text-layer values are exact, but the regex can still pick the wrong token, so confidence
+    is raised only where something confirms it: the invoice number is read from an exact
+    'Invoice No.'-style label; the amounts only when subtotal + taxes = total."""
+    if "invoice_number" in extracted:
+        extracted["invoice_number"]["confidence"] = EXACT_TEXT_CONFIDENCE
+
+    amount_fields = (
+        "subtotal_amount",
+        "cgst_amount",
+        "sgst_amount",
+        "igst_amount",
+        "total_amount",
+    )
+    values = {
+        f: safe_decimal(extracted[f]["value"]) if f in extracted else None
+        for f in amount_fields
+    }
+    if values["subtotal_amount"] is None or values["total_amount"] is None:
+        return
+    status = validate_totals_reconciliation(
+        subtotal=values["subtotal_amount"],
+        cgst=values["cgst_amount"],
+        sgst=values["sgst_amount"],
+        igst=values["igst_amount"],
+        total=values["total_amount"],
+    )
+    if status == "valid":
+        for f in amount_fields:
+            if f in extracted:
+                extracted[f]["confidence"] = EXACT_TEXT_CONFIDENCE
+
+
+def _heuristic_extract(
+    text_lines: list[tuple[str, float]], exact: bool = False  # CHANGED: exact flag
+) -> dict:
     """
     Naive first-pass field extraction via regex/keyword matching.
     Deliberately simple for Phase 1 -- this is the baseline that Phase 2's
     LLM verification pass and, later, the fine-tuned extraction model
     improve on. Every field carries the OCR line confidence it was found
     on, which feeds directly into the confidence-gating logic.
+
+    exact=True: the lines come from a PDF text layer (no OCR errors). Adds the invoice
+    date and raises the confidence of values that are confirmed (see _apply_exact_confidence).
     """
     extracted: dict = {}
     full_text = " ".join(t for t, _ in text_lines)
@@ -328,5 +411,15 @@ def _heuristic_extract(text_lines: list[tuple[str, float]]) -> dict:
                 }
                 consumed.append(amount.span(1))
                 break
+
+    # NEW: exact text layer -> invoice date, and confidence for confirmed values
+    if exact:
+        invoice_date = find_invoice_date(full_text)
+        if invoice_date:
+            extracted["invoice_date"] = {
+                "value": invoice_date,
+                "confidence": EXACT_TEXT_CONFIDENCE,
+            }
+        _apply_exact_confidence(extracted)
 
     return extracted
