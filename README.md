@@ -46,7 +46,7 @@ Design decisions worth knowing:
 
 100 synthetic invoices (seed 11), four layouts, four media types (digital PDF, scanned PDF, PNG, phone-style JPEG), three degradation levels. Ground truth comes from the generator.
 
-**Method.** The pipeline was developed against a different set (seed 7). Seed 11 was generated afterwards and scored once, with the backend frozen at git tag `seed11-run` (`402dc4c`) and results committed in `7d03429`. Regenerating the set with `--seed 11` produces an identical `ground_truth.json`. No invoice finished with a failed or skipped LLM pass.
+**Method.** The pipeline was developed against a different set (seed 7). Seed 11 was generated afterwards and scored once, with the backend frozen at git tag `seed11-run` (`402dc4c`) and results committed in `7d03429`. Regenerating the set with `--seed 11` produces an identical `ground_truth.json`. No invoice finished with a failed or skipped LLM pass. Backend changes made after the tag (for example the date-grounding fix described below) are not reflected in these numbers.
 
 | Result (n = 100) | |
 |---|---|
@@ -77,6 +77,12 @@ Per-field accuracy: supplier name 100%, GSTIN 78%, invoice number 91%, date 93%,
 - **The headline 75% depends on the mix.** A quarter of this set is heavily degraded by design. A mix with fewer bad scans would score higher, and a worse one lower.
 - **The two GSTIN checksum misses** (3 and 4 characters misread, still a valid checksum) are expected: a single check character passes a multi-character error about 1 time in 36. Both were still routed to review by the grounding check and confidence gating, which is why the checksum is one layer among several.
 - **The data is synthetic**, generated from four templates by code in this repo. It shows how the pipeline behaves on these templates, not on arbitrary real-world invoices. Real invoices are the next validation step.
+
+### Synthetic stress set (development data)
+
+A second set of 20 invoices (`benchmark/generate_stress_set.py`, seed 21) targets what the four benchmark templates cannot: unfamiliar label wording ("Sold By", "Document No.", "Invoice Value", "Central GST"), ordinal and month-first dates, 80 mm thermal receipts, rotated and blurred images, image-only scan PDFs, and a layout that prints the buyer block before the supplier block. It was used to find bugs, not to measure accuracy. 19 of 20 invoices come out with every field correct and none are wrong but accepted; the one wrong invoice (buyer block first, supplier GSTIN not found) is routed to review.
+
+The run found one bug that sent correct invoices to review: dates such as "18th May 2026" and "May 18, 2026" failed the grounding check. It is fixed. Because the pipeline was fixed against this set, treat it as coverage and not as an accuracy figure.
 
 ## Run it locally
 
@@ -113,7 +119,13 @@ python benchmark/run_benchmark.py --email BENCH_EMAIL --password BENCH_PASSWORD 
   --dataset benchmark/benchmark_dataset_seed11 --out benchmark/results_seed11
 ```
 
-Use a fresh account so duplicate checks do not see earlier uploads. The runner uploads, waits for extraction, and writes `summary.md` and `results.csv`; re-running with the same `--out` folder only polls and scores. The committed results are in `benchmark/results_seed11/`. At the free Groq tier (about 200K tokens a day) a full 100-invoice run takes more than one day, and invoices that hit the cap wait and finish on their own.
+Use a fresh account so duplicate checks do not see earlier uploads. The runner uploads, waits for extraction, and writes `summary.md` and `results.csv`; re-running with the same `--out` folder only polls and scores what is already on the server, so it will not pick up a code change (reprocess the invoices for that). The committed results are in `benchmark/results_seed11/`. At the free Groq tier (about 200K tokens a day) a full 100-invoice run takes more than one day, and invoices that hit the cap wait and finish on their own.
+
+The stress set is generated the same way:
+
+```bash
+python benchmark/generate_stress_set.py --out benchmark/benchmark_dataset_stress --seed 21
+```
 
 ## Layout
 
@@ -122,13 +134,15 @@ backend/app/api/        FastAPI routes (auth, invoices, bank transactions, recon
 backend/app/services/   extraction, text layer, LLM verification and quota, duplicate rules, validation, grounding
 backend/app/tasks.py    the Celery extraction task
 backend/tests/          unit tests (run in CI)
-benchmark/              invoice generator, benchmark runner, committed results
+benchmark/              invoice and stress-set generators, benchmark runner, committed results
 ```
 
 ## Known limitations and next steps
 
 - **No real-invoice or real bank-statement validation yet.** This is the biggest open gap.
 - **No frontend.** The product is API-only; reviewing the exception queue currently means using the API.
+- **A layout that prints "Bill To" before the supplier details** leaves the supplier GSTIN unresolved, so the invoice goes to review (the safe outcome, but a wrong one). Found on the synthetic stress set; not yet seen on a real invoice.
+- **The grounding check is a substring match on collapsed text**, so a dropped leading digit in a date (8 read for 18) can still pass. It needs word-boundary matching on the uncollapsed text.
 - **Each quota retry repeats OCR.** Heavy scans that wait through many deferrals redo the whole OCR each time. Storing the OCR output with the deferral would remove that.
 - **Retries stall while Docker or the host machine is asleep**; messages are redelivered on restart. There is no scheduled sweeper, so stuck invoices are recovered by calling the bulk reprocess endpoint.
 - **English-language invoices only**, and throughput is bounded by a single worker and the LLM quota.
