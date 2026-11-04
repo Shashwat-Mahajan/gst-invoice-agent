@@ -56,21 +56,33 @@ def _as_date(value) -> date | None:
         return None
 
 
+def _ordinal_suffix(n: int) -> str:
+    if 10 <= n % 100 <= 20:
+        return "TH"
+    return {1: "ST", 2: "ND", 3: "RD"}.get(n % 10, "TH")
+
+
 def date_variants(d: date) -> set[str]:
-    """All alphanumeric spellings of a date an invoice might print (separators removed)."""
+    """All alphanumeric spellings of a date an invoice might print (separators removed).
+
+    Day-first numeric forms (18/05/2026), day-first with a month name (18-May-2026, 18th May 2026),
+    year-first numeric (2026/05/18) and month-NAME-first (May 18, 2026). Numeric month-first
+    (05/18/2026) is deliberately NOT accepted: 05/06/2026 is 5 June on an Indian invoice, and accepting
+    the 6 May reading too would let a day/month swap pass as "grounded"."""
     days = {f"{d.day}", f"{d.day:02d}"}
-    months = {
-        f"{d.month}",
-        f"{d.month:02d}",
-        _MONTHS[d.month - 1],
-        _MONTHS[d.month - 1][:3],
-    }
+    names = {_MONTHS[d.month - 1], _MONTHS[d.month - 1][:3]}
+    months = {f"{d.month}", f"{d.month:02d}"} | names
     years = {f"{d.year}", f"{d.year % 100:02d}"}
     out = {a + b + c for a in days for b in months for c in years}  # D M Y
     out |= {
         f"{d.year}{d.month:02d}{d.day:02d}",
         f"{d.year}{d.month}{d.day}",
     }  # Y M D, numeric
+    suffix = _ordinal_suffix(d.day)
+    out |= {a + suffix + b + c for a in days for b in names for c in years}  # 18th May 2026
+    out |= {
+        b + a + s + c for b in names for a in days for s in ("", suffix) for c in years
+    }  # May 18, 2026 / May 18th, 2026
     return out
 
 
