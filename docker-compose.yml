@@ -40,6 +40,7 @@ services:
     env_file: ./backend/.env
     volumes:
       - ./backend:/app
+      - ./frontend:/frontend:ro            # NEW: review desk, served at /ui
       - chroma_cache:/root/.cache/chroma   # embedding model: survives container recreation
     ports:
       - "8000:8000"

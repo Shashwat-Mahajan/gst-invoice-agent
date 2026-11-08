@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; frame-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Review desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="login-view" class="login" hidden>
+        <form id="login-form" class="card" autocomplete="on">
+            <h1>Review desk</h1>
+            <label>Email <input id="login-email" type="email" required autocomplete="username"></label>
+            <label>Password <input id="login-password" type="password" required autocomplete="current-password"></label>
+            <p id="login-error" class="errors" hidden></p>
+            <button type="submit" class="primary">Sign in</button>
+        </form>
+    </section>
+
+    <section id="desk-view" hidden>
+        <header class="bar">
+            <h1>Review desk</h1>
+            <span class="grow"></span>
+            <button id="refresh-btn" type="button">Refresh</button>
+            <button id="logout-btn" type="button">Sign out</button>
+        </header>
+        <div id="banner" class="banner" role="status" hidden></div>
+
+        <div class="layout">
+            <aside class="side">
+                <div id="tabs" class="tabs" role="tablist"></div>
+                <input id="search" type="search" placeholder="Search supplier, number, file">
+                <ul id="list" class="list"></ul>
+            </aside>
+
+            <main class="main">
+                <div id="empty" class="muted pad">
+                    <p><strong>How this works</strong></p>
+                    <ol>
+                        <li>Pick an invoice on the left. "Needs review" holds the ones the system was not sure about.
+                        </li>
+                        <li>Compare the document with the fields on the right. Highlighted fields are the ones to check.
+                        </li>
+                        <li>Fix anything wrong, then press Approve. Reject removes an invoice that should not be
+                            processed.</li>
+                    </ol>
+                </div>
+
+                <div id="detail" hidden>
+                    <div class="detail-head">
+                        <h2 id="detail-title"></h2>
+                        <span id="detail-status" class="pill"></span>
+                        <span class="grow"></span>
+                        <button id="btn-reprocess" type="button">Reprocess</button>
+                        <button id="btn-reject" type="button" class="danger">Reject</button>
+                        <button id="btn-save" type="button">Save corrections</button>
+                        <button id="btn-approve" type="button" class="primary">Approve</button>
+                    </div>
+
+                    <div id="dup-banner" class="notice" hidden></div>
+
+                    <div class="split">
+                        <section class="doc">
+                            <div class="doc-tools"><a id="doc-open" target="_blank" rel="noopener" hidden>Open in new
+                                    tab</a></div>
+                            <div id="doc-view" class="doc-view"></div>
+                        </section>
+                        <section class="form">
+                            <p class="muted">Highlighted fields need a look. Correct them if they are wrong, then press
+                                Approve.</p>
+                            <div id="reasons"></div>
+                            <div id="fields"></div>
+                            <div id="form-errors" class="errors" hidden></div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <div id="reject-overlay" class="overlay" hidden>
+        <form id="reject-form" class="card">
+            <h2>Reject invoice</h2>
+            <p class="muted">Rejected invoices leave the queue. The reason is kept in the audit log.</p>
+            <label>Reason <textarea id="reject-reason" rows="3" required></textarea></label>
+            <p id="reject-error" class="errors" hidden></p>
+            <div class="row">
+                <button id="reject-cancel" type="button">Cancel</button>
+                <button type="submit" class="danger">Reject</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="lib.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
