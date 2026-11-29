@@ -12,6 +12,8 @@ from app.core.db import get_db
 from app.core.storage import upload_file
 from app.core.tenancy import TenantContext, scoped_query
 from app.models.invoice import Invoice, InvoiceStatus
+from app.models.invoice_correction import InvoiceCorrection
+from app.services.corrections import build_corrections
 from app.services.tasks import extract_invoice_fields
 from app.services.validation import (
     validate_gstin_checksum,
@@ -21,6 +23,16 @@ from app.services.validation import (
 router = APIRouter(prefix="/invoices", tags=["invoices"])
 
 ALLOWED_CONTENT_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/jpg"}
+
+# Statuses in which a human may correct fields. Everything else is refused:
+# uploaded/processing would be wiped by the pipeline, rejected is discarded,
+# exported has already left the system.
+CORRECTABLE_STATUSES = (
+    InvoiceStatus.EXTRACTED,
+    InvoiceStatus.NEEDS_REVIEW,
+    InvoiceStatus.REVIEWED,
+    InvoiceStatus.APPROVED,
+)
 
 
 @router.post(
@@ -122,15 +134,24 @@ def correct_invoice_fields(
     Only fields explicitly sent by the client are touched (exclude_unset),
     so omitting a field leaves it as-is rather than nulling it.
 
-    Status transition: EXTRACTED or NEEDS_REVIEW -> REVIEWED. If the
-    invoice is already REVIEWED/APPROVED/EXPORTED, corrections are still
-    applied but the status is NOT rolled back -- revisit this if that's
-    not the policy you want.
+    Allowed only in CORRECTABLE_STATUSES; any other status is a 409.
+    Status transition: EXTRACTED or NEEDS_REVIEW -> REVIEWED. An APPROVED
+    invoice can still be corrected and keeps its status.
+
+    Every field that really changed is also stored as an InvoiceCorrection
+    row in the same transaction (the data behind the correction-rate
+    metrics). A no-op patch writes nothing.
     """
     invoice = scoped_query(db, Invoice, tenant).filter(Invoice.id == invoice_id).first()
     if invoice is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
+        )
+
+    if invoice.status not in CORRECTABLE_STATUSES:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Cannot correct an invoice in status '{invoice.status.value}'.",
         )
 
     incoming = correction.model_dump(exclude_unset=True)
@@ -152,6 +173,11 @@ def correct_invoice_fields(
     if not before:
         # Client sent identical values -- no-op, no noise audit row.
         return invoice
+
+    # Capture the reviewer's corrections NOW, before the derived fields
+    # (checksum flags, status) are added to before/after below.
+    correction_rows = build_corrections(before, after)
+    status_before_edit = invoice.status.value
 
     for field, value in after.items():
         setattr(invoice, field, value)
@@ -178,9 +204,8 @@ def correct_invoice_fields(
         invoice.totals_reconciled = new_totals_valid
 
     if invoice.status in (InvoiceStatus.EXTRACTED, InvoiceStatus.NEEDS_REVIEW):
-        status_before = invoice.status.value
+        before["status"] = invoice.status.value
         invoice.status = InvoiceStatus.REVIEWED
-        before["status"] = status_before
         after["status"] = InvoiceStatus.REVIEWED.value
 
     write_audit_log(
@@ -194,6 +219,19 @@ def correct_invoice_fields(
         after_state=after,
     )
 
+    for row in correction_rows:
+        db.add(
+            InvoiceCorrection(
+                organization_id=tenant.organization_id,
+                invoice_id=invoice.id,
+                field=row["field"],
+                old_value=row["old_value"],
+                new_value=row["new_value"],
+                actor_user_id=str(tenant.user_id),
+                invoice_status_before=status_before_edit,
+            )
+        )
+
     db.commit()
     db.refresh(invoice)
     return invoice
@@ -205,12 +243,16 @@ def approve_invoice(
     tenant: TenantContext = Depends(require_role("owner", "accountant")),
     db=Depends(get_db),
 ):
-    """Restricted to roles that can sign off. GUESSING the role name is
-    "accountant" alongside "owner" -- confirm your real role set.
+    """Restricted to owner/accountant, the roles that can sign off.
 
-    Allowed from REVIEWED (went through correction) or EXTRACTED (clean
-    extraction, nothing needed correcting). Any other state is rejected
-    with 409 rather than silently allowing a double-approve.
+    Allowed from REVIEWED (went through correction), EXTRACTED (clean
+    extraction) or NEEDS_REVIEW (a human looked at a flagged invoice and
+    confirmed the extraction was right, so no correction was needed).
+    Any other state is rejected with 409 rather than silently allowing a
+    double-approve.
+
+    Known-invalid GSTIN checksum or totals still block approval from every
+    one of those states.
     """
     invoice = scoped_query(db, Invoice, tenant).filter(Invoice.id == invoice_id).first()
     if invoice is None:
@@ -218,11 +260,15 @@ def approve_invoice(
             status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
         )
 
-    if invoice.status not in (InvoiceStatus.REVIEWED, InvoiceStatus.EXTRACTED):
+    if invoice.status not in (
+        InvoiceStatus.REVIEWED,
+        InvoiceStatus.EXTRACTED,
+        InvoiceStatus.NEEDS_REVIEW,
+    ):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"Cannot approve invoice in status '{invoice.status.value}'. "
-            f"Expected 'reviewed' or 'extracted'.",
+            f"Expected 'reviewed', 'extracted' or 'needs_review'.",
         )
 
     # Block approval on a KNOWN failure, but allow "not_checked" through --

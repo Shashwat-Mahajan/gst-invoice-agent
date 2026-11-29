@@ -14,6 +14,7 @@ from app.api.reminders import reminders_router
 from app.api.invoice_rejection import rejection_router
 from app.api.invoice_reprocess import reprocess_router
 from app.api.invoice_file import file_router
+from app.api.metrics import router as metrics_router
 
 app = FastAPI(title="GST Invoice & Cash-Flow Ops Agent", version="0.1.0")
 
@@ -28,6 +29,7 @@ app.include_router(reminders_router)
 app.include_router(rejection_router)
 app.include_router(reprocess_router)
 app.include_router(file_router)
+app.include_router(metrics_router)
 
 
 @app.get("/health")

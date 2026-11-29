@@ -32,7 +32,20 @@ def register(payload: RegisterRequest, db=Depends(get_db)):
     Creates a new organization plus its first user as OWNER.
     This is the only way to create an org in Phase 1 -- there's no
     super-admin/multi-org-invite flow yet, that's a post-MVP concern.
+
+    An email can belong to one account only: login looks users up by email
+    alone, so a second account with the same address could never sign in
+    (and could lock the real owner out). A unique index on users.email would
+    also close the race between two simultaneous registrations; it is not
+    added yet because existing development accounts share emails.
     """
+    existing = db.query(User).filter(User.email == payload.email).first()
+    if existing is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email already exists.",
+        )
+
     org = Organization(id=str(uuid.uuid4()), name=payload.organization_name)
     db.add(org)
     db.flush()  # get org.id without committing yet

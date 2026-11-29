@@ -50,6 +50,8 @@
     docSeq: 0,
     form: null,
     pollTimer: null,
+    pending: {},
+    uploading: false,
     busy: false,
     bannerTimer: null,
   };
@@ -290,6 +292,17 @@
   function title(inv) {
     return inv.supplier_name || inv.original_filename || inv.id;
   }
+  function showTab(key) {
+    state.filter = key;
+    var vis = visibleInvoices();
+    if (vis.indexOf(selected()) === -1) {
+      state.selectedId = vis.length ? vis[0].id : null;
+      state.docFor = null;
+    }
+    renderTabs();
+    renderList();
+    renderDetail();
+  }
   function renderTabs() {
     var box = $("tabs");
     clear(box);
@@ -306,15 +319,7 @@
           on: {
             click: function () {
               if (!confirmDiscard()) return;
-              state.filter = t.key;
-              var vis = visibleInvoices();
-              if (vis.indexOf(selected()) === -1) {
-                state.selectedId = vis.length ? vis[0].id : null;
-                state.docFor = null;
-              }
-              renderTabs();
-              renderList();
-              renderDetail();
+              showTab(t.key);
             },
           },
         }),
@@ -345,7 +350,7 @@
       if (kinds.other) tags.push(el("span", { class: "tag", text: "Flagged" }));
       var sub = [inv.invoice_number, inv.total_amount]
         .filter(Boolean)
-        .join("  ·  ");
+        .join("  \u00b7  ");
       ul.appendChild(
         el(
           "li",
@@ -617,7 +622,7 @@
           editable
             ? el("button", {
                 type: "button",
-                text: "×",
+                text: "\u00d7",
                 title: "Remove line",
                 on: {
                   click: function () {
@@ -912,7 +917,7 @@
           return api("/invoices/" + encodeURIComponent(inv.id)).then(
             function (u) {
               replaceInvoice(u);
-              watchInvoice(inv.id);
+              watchInvoices([inv.id]);
             },
           );
         }
@@ -924,28 +929,117 @@
     });
   }
 
+  /* ---------------------------------------------------------------- upload */
+  function onUploadFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length || state.uploading) return Promise.resolve();
+    state.uploading = true;
+    var btn = $("upload-btn");
+    btn.disabled = true;
+    var ok = [];
+    var failed = [];
+    var chain = Promise.resolve();
+    files.forEach(function (f, i) {
+      chain = chain.then(function () {
+        btn.textContent =
+          "Uploading " + (i + 1) + " of " + files.length + "\u2026";
+        var body = new FormData();
+        body.append("file", f);
+        return api("/invoices/upload", { method: "POST", body: body }).then(
+          function (res) {
+            ok.push(res.id);
+          },
+          function (e) {
+            if (e && e.message === "Not signed in") throw e;
+            failed.push(f.name + ": " + (e && e.message));
+          },
+        );
+      });
+    });
+    return chain
+      .then(function () {
+        return Promise.all(
+          ok.map(function (id) {
+            return api("/invoices/" + encodeURIComponent(id)).then(
+              replaceInvoice,
+            );
+          }),
+        );
+      })
+      .then(function () {
+        if (ok.length) {
+          watchInvoices(ok);
+          if (!isDirty()) showTab("processing");
+        }
+        var msg = ok.length
+          ? "Uploaded " +
+            ok.length +
+            (ok.length === 1 ? " invoice" : " invoices") +
+            ". Extraction runs in the background."
+          : "";
+        if (failed.length)
+          msg +=
+            (msg ? " " : "") +
+            failed.length +
+            " failed: " +
+            failed.slice(0, 2).join("; ");
+        flash(msg || "Nothing was uploaded", failed.length ? "err" : "ok");
+      })
+      .catch(function (e) {
+        if (e && e.message !== "Not signed in")
+          flash(e.message || "Upload failed", "err");
+      })
+      .then(function () {
+        state.uploading = false;
+        btn.disabled = false;
+        btn.textContent = "Upload invoices";
+        $("upload-input").value = "";
+      });
+  }
+
+  /* ---------------------------------------------------------------- watching extraction */
   function stopWatch() {
     if (state.pollTimer) clearInterval(state.pollTimer);
     state.pollTimer = null;
+    state.pending = {};
   }
-  function watchInvoice(id) {
-    stopWatch();
-    var tries = 0;
-    state.pollTimer = setInterval(function () {
-      tries++;
+  function watchInvoices(ids) {
+    ids.forEach(function (id) {
+      state.pending[id] = 0;
+    });
+    if (state.pollTimer) return;
+    state.pollTimer = setInterval(pollPending, 4000);
+  }
+  function pollPending() {
+    var ids = Object.keys(state.pending);
+    if (!ids.length) {
+      stopWatch();
+      return;
+    }
+    ids.forEach(function (id) {
+      state.pending[id]++;
       api("/invoices/" + encodeURIComponent(id))
         .then(function (u) {
+          if (!(id in state.pending)) return;
           var st = Lib.status(u);
           if (st !== "uploaded" && st !== "processing") {
-            stopWatch();
+            delete state.pending[id];
             replaceInvoice(u);
-            flash("Extraction finished: " + st.replace("_", " "), "ok");
-          } else if (tries > 60) stopWatch();
+            flash(
+              "Extraction finished: " +
+                title(u) +
+                " is " +
+                st.replace("_", " "),
+              "ok",
+            );
+          } else if (state.pending[id] > 75) {
+            delete state.pending[id];
+          }
         })
         .catch(function () {
-          stopWatch();
+          delete state.pending[id];
         });
-    }, 4000);
+    });
   }
 
   /* ---------------------------------------------------------------- wiring */
@@ -977,6 +1071,31 @@
     loadInvoices().catch(function (e) {
       flash(e.message, "err");
     });
+  });
+    $("spot-btn").addEventListener("click", function () {
+      if (!confirmDiscard()) return;
+      var pool = state.invoices.filter(function (inv) {
+        return Lib.status(inv) === "extracted";
+      });
+      if (!pool.length) {
+        flash("No extracted invoices waiting for a spot-check", "ok");
+        return;
+      }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      state.search = "";
+      $("search").value = "";
+      state.filter = "extracted";
+      state.selectedId = pick.id;
+      state.docFor = null;
+      renderTabs();
+      renderList();
+      renderDetail();
+    });
+  $("upload-btn").addEventListener("click", function () {
+    if (!state.uploading) $("upload-input").click();
+  });
+  $("upload-input").addEventListener("change", function (ev) {
+    onUploadFiles(ev.target.files);
   });
   $("search").addEventListener("input", function (ev) {
     state.search = ev.target.value;

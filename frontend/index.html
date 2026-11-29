@@ -26,6 +26,9 @@
         <header class="bar">
             <h1>Review desk</h1>
             <span class="grow"></span>
+            <button id="spot-btn" type="button">Spot-check</button>
+            <button id="upload-btn" type="button" class="primary">Upload invoices</button>
+            <input id="upload-input" type="file" multiple accept="application/pdf,image/png,image/jpeg" hidden>
             <button id="refresh-btn" type="button">Refresh</button>
             <button id="logout-btn" type="button">Sign out</button>
         </header>
@@ -42,7 +45,8 @@
                 <div id="empty" class="muted pad">
                     <p><strong>How this works</strong></p>
                     <ol>
-                        <li>Pick an invoice on the left. "Needs review" holds the ones the system was not sure about.
+                        <li>Upload invoices with the button at the top, or pick one on the left. "Needs review" holds
+                            the ones the system was not sure about.
                         </li>
                         <li>Compare the document with the fields on the right. Highlighted fields are the ones to check.
                         </li>

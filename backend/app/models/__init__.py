@@ -15,3 +15,4 @@ from app.models.audit import AuditLog  # noqa: F401
 from app.models.invoice import Invoice, InvoiceStatus  # noqa: F401
 from app.models.bank_transaction import BankTransaction  # noqa: F401
 from app.models.reminder_draft import ReminderDraft  # noqa: F401
+from app.models.invoice_correction import InvoiceCorrection  # noqa: F401
