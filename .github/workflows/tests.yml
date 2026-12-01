@@ -14,4 +14,22 @@ jobs:
       - name: Build backend image
         run: docker build -t gst-backend ./backend
       - name: Run tests
-        run: docker run --rm --env-file backend/.env -v "$PWD/backend:/app" gst-backend python -m pytest -q tests
+        run: >-
+          docker run --rm --env-file backend/.env
+          -e DATABASE_URL=sqlite:///:memory:
+          -e REDIS_URL=redis://localhost:6379/0
+          -e JWT_SECRET=ci-placeholder-not-a-secret
+          -e STORAGE_BUCKET=ci-bucket
+          -e GROQ_API_KEY=ci-placeholder
+          -v "$PWD/backend:/app" gst-backend
+          python -m pytest -q tests
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run frontend tests
+        run: node --test frontend/tests/*.test.js
