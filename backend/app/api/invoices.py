@@ -5,6 +5,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, status
 from fastapi.responses import StreamingResponse
 
+from app.api.limits import UPLOADS, too_many_requests
 from app.api.schemas import InvoiceUploadResponse, InvoiceDetail, InvoiceFieldCorrection
 from app.core.auth import get_current_tenant, require_role
 from app.core.audit import write_audit_log, diff_fields
@@ -46,6 +47,11 @@ def upload_invoice(
     tenant: TenantContext = Depends(get_current_tenant),
     db=Depends(get_db),
 ):
+    # Rate limit per user (see api/limits.py); every attempt counts.
+    wait = UPLOADS.allow(str(tenant.user_id))
+    if wait:
+        raise too_many_requests(wait)
+
     # Read at most one byte past the limit, so an oversized upload is refused
     # without loading all of it into memory. The file's own first bytes decide
     # its type (the browser's Content-Type header is only a claim), and the
