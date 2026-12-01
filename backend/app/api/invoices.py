@@ -15,14 +15,17 @@ from app.models.invoice import Invoice, InvoiceStatus
 from app.models.invoice_correction import InvoiceCorrection
 from app.services.corrections import build_corrections
 from app.services.tasks import extract_invoice_fields
+from app.services.upload_validation import (
+    MAX_UPLOAD_BYTES,
+    check_upload,
+    safe_filename,
+)
 from app.services.validation import (
     validate_gstin_checksum,
     validate_totals_reconciliation,
 )
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
-
-ALLOWED_CONTENT_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/jpg"}
 
 # Statuses in which a human may correct fields. Everything else is refused:
 # uploaded/processing would be wiped by the pipeline, rejected is discarded,
@@ -43,26 +46,29 @@ def upload_invoice(
     tenant: TenantContext = Depends(get_current_tenant),
     db=Depends(get_db),
 ):
-    if file.content_type not in ALLOWED_CONTENT_TYPES:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Unsupported file type: {file.content_type}. Allowed: PDF, PNG, JPEG.",
-        )
+    # Read at most one byte past the limit, so an oversized upload is refused
+    # without loading all of it into memory. The file's own first bytes decide
+    # its type (the browser's Content-Type header is only a claim), and the
+    # detected type is what gets stored.
+    file_bytes = file.file.read(MAX_UPLOAD_BYTES + 1)
+    check = check_upload(file_bytes)
+    if check.status_code is not None:
+        raise HTTPException(status_code=check.status_code, detail=check.detail)
 
-    file_bytes = file.file.read()
+    filename = safe_filename(file.filename)
     invoice_id = str(uuid.uuid4())
-    object_name = f"{tenant.organization_id}/invoices/{invoice_id}/{file.filename}"
+    object_name = f"{tenant.organization_id}/invoices/{invoice_id}/{filename}"
 
     upload_file(
-        object_name=object_name, data=file_bytes, content_type=file.content_type
+        object_name=object_name, data=file_bytes, content_type=check.content_type
     )
 
     invoice = Invoice(
         id=invoice_id,
         organization_id=tenant.organization_id,
         storage_object_name=object_name,
-        original_filename=file.filename,
-        content_type=file.content_type,
+        original_filename=filename,
+        content_type=check.content_type,
         status=InvoiceStatus.UPLOADED,
     )
     db.add(invoice)
@@ -72,7 +78,7 @@ def upload_invoice(
 
     return InvoiceUploadResponse(
         id=invoice_id,
-        original_filename=file.filename,
+        original_filename=filename,
         status=InvoiceStatus.UPLOADED.value,
         message="Uploaded. Extraction started in the background.",
     )
@@ -135,7 +141,8 @@ def list_invoices(
                 f"Valid values: {sorted(valid)}.",
             )
         query = query.filter(Invoice.duplicate_status.in_(requested))
-        query = query.order_by(Invoice.created_at.desc()).offset(offset)
+    # Ordering and paging apply to every call, with or without the filters above.
+    query = query.order_by(Invoice.created_at.desc()).offset(offset)
     if limit:
         query = query.limit(limit)
     return query.all()
