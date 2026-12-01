@@ -51,6 +51,9 @@
     form: null,
     pollTimer: null,
     pending: {},
+    counts: {},
+    hasMore: false,
+    offset: 0,
     uploading: false,
     busy: false,
     bannerTimer: null,
@@ -203,19 +206,50 @@
   }
 
   /* ---------------------------------------------------------------- data */
-  function loadInvoices() {
-    return api("/invoices").then(function (list) {
-      state.invoices = list || [];
-      renderTabs();
-      var vis = visibleInvoices();
-      if (!selected() || vis.indexOf(selected()) === -1) {
-        state.selectedId = vis.length ? vis[0].id : null;
-        state.docFor = null;
-      }
-      renderList();
-      renderDetail();
-    });
-  }
+    var PAGE = 100;
+    function tabQuery(offset) {
+      var tab = tabFor(state.filter);
+      var q = "/invoices?limit=" + PAGE + "&offset=" + offset;
+      if (tab.statuses) q += "&status=" + tab.statuses.join(",");
+      return q;
+    }
+    function refreshCounts() {
+      return api("/invoices/counts")
+        .then(function (c) {
+          state.counts = c || {};
+          renderTabs();
+        })
+        .catch(function () {});
+    }
+    function loadMore() {
+      return api(tabQuery(state.offset)).then(function (list) {
+        list = list || [];
+        list.forEach(function (inv) {
+          if (!byId(inv.id)) state.invoices.push(inv);
+        });
+        state.offset += list.length;
+        state.hasMore = list.length === PAGE;
+        renderList();
+      });
+    }
+    function loadInvoices() {
+      return Promise.all([api("/invoices/counts"), api(tabQuery(0))]).then(
+        function (r) {
+          state.counts = r[0] || {};
+          state.invoices = r[1] || [];
+          state.offset = state.invoices.length;
+          state.hasMore = state.invoices.length === PAGE;
+          renderTabs();
+          var vis = visibleInvoices();
+          if (!selected() || vis.indexOf(selected()) === -1) {
+            state.selectedId = vis.length ? vis[0].id : null;
+            state.docFor = null;
+          }
+          renderList();
+          renderDetail();
+        },
+      );
+    }
   function selected() {
     for (var i = 0; i < state.invoices.length; i++)
       if (state.invoices[i].id === state.selectedId) return state.invoices[i];
@@ -233,9 +267,10 @@
         state.invoices[i] = inv;
         found = true;
       }
-    if (!found) state.invoices.push(inv);
-    renderTabs();
-    renderList();
+        if (!found) state.invoices.push(inv);
+        refreshCounts();
+        renderTabs();
+        renderList();
     if (inv.id === state.selectedId) renderDetail();
   }
   function tabFor(key) {
@@ -292,24 +327,23 @@
   function title(inv) {
     return inv.supplier_name || inv.original_filename || inv.id;
   }
-  function showTab(key) {
-    state.filter = key;
-    var vis = visibleInvoices();
-    if (vis.indexOf(selected()) === -1) {
-      state.selectedId = vis.length ? vis[0].id : null;
+    function showTab(key) {
+      state.filter = key;
+      state.selectedId = null;
       state.docFor = null;
+      return loadInvoices().catch(function (e) {
+        flash(e.message, "err");
+      });
     }
-    renderTabs();
-    renderList();
-    renderDetail();
-  }
   function renderTabs() {
     var box = $("tabs");
     clear(box);
     TABS.forEach(function (t) {
-      var n = state.invoices.filter(function (inv) {
-        return !t.statuses || t.statuses.indexOf(Lib.status(inv)) !== -1;
-      }).length;
+            var n = 0;
+            Object.keys(state.counts).forEach(function (s) {
+              if (!t.statuses || t.statuses.indexOf(s) !== -1)
+                n += state.counts[s];
+            });
       box.appendChild(
         el("button", {
           type: "button",
@@ -374,6 +408,22 @@
         ),
       );
     });
+    if (state.hasMore)
+      ul.appendChild(
+        el("li", { class: "pad" }, [
+          el("button", {
+            type: "button",
+            text: "Load more",
+            on: {
+              click: function () {
+                loadMore().catch(function (e) {
+                  flash(e.message, "err");
+                });
+              },
+            },
+          }),
+        ]),
+      );
   }
 
   /* ---------------------------------------------------------------- selection */
@@ -1072,25 +1122,32 @@
       flash(e.message, "err");
     });
   });
-    $("spot-btn").addEventListener("click", function () {
-      if (!confirmDiscard()) return;
-      var pool = state.invoices.filter(function (inv) {
-        return Lib.status(inv) === "extracted";
+      $("spot-btn").addEventListener("click", function () {
+        if (!confirmDiscard()) return;
+        api("/invoices?status=extracted&limit=500")
+          .then(function (pool) {
+            if (!pool || !pool.length) {
+              flash("No extracted invoices waiting for a spot-check", "ok");
+              return;
+            }
+            var pick = pool[Math.floor(Math.random() * pool.length)];
+            state.search = "";
+            $("search").value = "";
+            state.filter = "extracted";
+            state.selectedId = pick.id;
+            state.docFor = null;
+            return loadInvoices().then(function () {
+              if (!byId(pick.id)) replaceInvoice(pick);
+              state.selectedId = pick.id;
+              state.docFor = null;
+              renderList();
+              renderDetail();
+            });
+          })
+          .catch(function (e) {
+            flash(e.message, "err");
+          });
       });
-      if (!pool.length) {
-        flash("No extracted invoices waiting for a spot-check", "ok");
-        return;
-      }
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      state.search = "";
-      $("search").value = "";
-      state.filter = "extracted";
-      state.selectedId = pick.id;
-      state.docFor = null;
-      renderTabs();
-      renderList();
-      renderDetail();
-    });
   $("upload-btn").addEventListener("click", function () {
     if (!state.uploading) $("upload-input").click();
   });

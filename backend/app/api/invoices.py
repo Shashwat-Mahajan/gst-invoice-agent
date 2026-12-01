@@ -103,10 +103,27 @@ def list_invoices(
             "same as before this parameter existed)."
         ),
     ),
+    status_filter: str | None = Query(
+        None,
+        alias="status",
+        description="Comma-separated statuses, e.g. 'needs_review,extracted'. Omit for all.",
+    ),
+    limit: int | None = Query(None, ge=1, le=500),
+    offset: int = Query(0, ge=0),
     tenant: TenantContext = Depends(get_current_tenant),
     db=Depends(get_db),
 ):
     query = scoped_query(db, Invoice, tenant)
+    if status_filter:
+        requested = [s.strip() for s in status_filter.split(",") if s.strip()]
+        valid = {s.value for s in InvoiceStatus}
+        invalid = [s for s in requested if s not in valid]
+        if invalid:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Invalid status value(s): {invalid}. Valid: {sorted(valid)}.",
+            )
+        query = query.filter(Invoice.status.in_([InvoiceStatus(s) for s in requested]))
     if duplicate_status:
         requested = [s.strip() for s in duplicate_status.split(",") if s.strip()]
         valid = {"not_checked", "none", "exact", "near"}
@@ -118,7 +135,10 @@ def list_invoices(
                 f"Valid values: {sorted(valid)}.",
             )
         query = query.filter(Invoice.duplicate_status.in_(requested))
-    return query.order_by(Invoice.created_at.desc()).all()
+        query = query.order_by(Invoice.created_at.desc()).offset(offset)
+    if limit:
+        query = query.limit(limit)
+    return query.all()
 
 
 @router.patch("/{invoice_id}", response_model=InvoiceDetail)

@@ -15,10 +15,12 @@ from app.api.invoice_rejection import rejection_router
 from app.api.invoice_reprocess import reprocess_router
 from app.api.invoice_file import file_router
 from app.api.metrics import router as metrics_router
+from app.api.invoice_counts import counts_router
 
 app = FastAPI(title="GST Invoice & Cash-Flow Ops Agent", version="0.1.0")
 
 app.include_router(auth_router)
+app.include_router(counts_router)
 app.include_router(invoices_router)
 app.include_router(bank_router)
 app.include_router(recon_router)
