@@ -1,0 +1,31 @@
+inv_001_L1_digital_pdf_clean.pdf  [extracted]
+    invoice_number: expected 'SI/2958'  got 'S1/2958'
+inv_064_L4_digital_pdf_clean.pdf  [needs_review]
+    invoice_date: expected '2026-06-02'  got '2026-01-02'
+inv_082_L2_digital_pdf_clean.pdf  [needs_review]
+    invoice_date: expected '2026-07-01'  got '2026-01-01'
+inv_094_L2_png_mild.png  [needs_review]
+    supplier_name: expected 'Verma Enterprises Pvt Ltd'  got ''
+    invoice_date: expected '2026-10-05'  got ''
+    payment_terms: expected 'Net 60'  got ''
+inv_095_L3_digital_pdf_clean.pdf  [needs_review]
+    supplier_name: expected 'Chopra Steel Works LLP'  got ''
+    invoice_number: expected 'SI/64797'  got 'Sl/64797'
+    invoice_date: expected '2026-09-01'  got ''
+    payment_terms: expected 'Net 60'  got ''
+inv_096_L4_digital_pdf_clean.pdf  [needs_review]
+    supplier_name: expected 'Patel Packaging Private Limited'  got ''
+    invoice_date: expected '2026-05-29'  got ''
+    payment_terms: expected 'Payable within 45 days'  got ''
+inv_097_L1_jpeg_photo_mild.jpg  [needs_review]
+    supplier_name: expected 'Bose Solutions Pvt Ltd'  got ''
+    invoice_date: expected '2026-05-17'  got ''
+    payment_terms: expected 'Due on receipt'  got ''
+inv_099_L3_digital_pdf_clean.pdf  [needs_review]
+    supplier_name: expected 'Mehta Hardware Pvt Ltd'  got ''
+    invoice_date: expected '2026-04-07'  got ''
+    payment_terms: expected 'Net 30'  got ''
+inv_100_L4_scan_pdf_mild.pdf  [needs_review]
+    supplier_name: expected 'Sharma Hardware Pvt. Ltd.'  got ''
+    invoice_date: expected '2026-09-26'  got ''
+    payment_terms: expected 'Net 30'  got ''

@@ -1,0 +1,24 @@
+rows: 20 | per organization: {'444d4634-c9b5-42a6-a19f-84a192479526': 20}
+S1   digital_pdf extracted    OK
+S2   digital_pdf needs_review caught in review
+         supplier_gstin: want '24CUWTH9958W1ZN' got None
+S3   digital_pdf extracted    OK
+S4   digital_pdf extracted    OK
+S5   digital_pdf extracted    OK
+S6   digital_pdf extracted    OK
+S7   digital_pdf extracted    OK
+S8   digital_pdf extracted    OK
+S9   digital_pdf needs_review OK
+S10  digital_pdf extracted    OK
+S11  digital_pdf needs_review OK
+S12  digital_pdf extracted    OK
+S13  digital_pdf extracted    OK
+S14  digital_pdf extracted    OK
+S15  digital_pdf extracted    OK
+S16  png         extracted    OK
+S17  jpeg_photo  extracted    OK
+S18  jpeg_photo  extracted    OK
+S19  scan_pdf    needs_review OK
+S20  scan_pdf    extracted    OK
+
+scored 20 | every field correct 19 | wrong and sent to review 1 | WRONG BUT EXTRACTED (silent) 0

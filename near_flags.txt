@@ -1,0 +1,13 @@
+flagged	name_a	gstin_a	num_a	tot_a	matched_to	name_b	gstin_b	num_b	tot_b
+inv_003_L3_jpeg_photo_heavy.jpg	Patel Enterprises & Co.	27FDLWB1677A1ZD	019827	174206.23	inv_001_L1_digital_pdf_clean.pdf	Patel Logistics & Co.	27CBKVR4662N1ZH	S1/2958	142987.60
+inv_031_L3_png_clean.png	Desai Traders Pvt. Ltd.	27HGBUB5311D1ZQ	A-78581	204158.40	inv_018_L2_scan_pdf_mild.pdf	Desai Traders & Co.	27NVCMP4508B1ZP	SI/13332	15387.76
+inv_042_L2_jpeg_photo_heavy.jpg	Singh Textiles Ltd	27HTQJK2532E1Z4	GST/26-27/94787	57327.39	inv_024_L4_digital_pdf_clean.pdf	Singh Textiles Pvt. Ltd.	36DACJC5758P1ZJ	INV-2026-73549	32393.18
+inv_051_L3_scan_pdf_mild.pdf	Bose Logistics Pvt Ltd	27ABGSW0985T1ZA	080182	26071.82	inv_044_L4_png_clean.png	Bose Agencies Ltd	27FJPSR0322W1ZZ	A-67929	2350.19
+inv_061_L1_scan_pdf_mild.pdf	Nair Textiles Pvt Ltd	27MELHB2953R1Z3	018968	52167.54	inv_012_L4_digital_pdf_clean.pdf	Nair Textiles Pvt Ltd	19PSUNT5042G1ZT	GST/26-27/44919	313247.09
+inv_062_L2_scan_pdf_heavy.pdf	Shah Textiles Private Limited	33DAKMP4284H1Z5	GST-26-27/12789	52255.51	inv_008_L4_jpeg_photo_heavy.jpg	Khan Textiles LLP	27USTHTH4253U1Z	GST/26-27/58659	2427.56
+inv_078_L2_jpeg_photo_heavy.jpg	Banerjee Solutions Private Limited	36GCKCH4727E1ZA	A-37011	136808.70	inv_074_L2_jpeg_photo_mild.jpg	Banerjee Solutions LLP	27DADCF8560S1ZP	A-80348	171839.83
+inv_084_L4_scan_pdf_heavy.pdf	Chopra Enterprises Pvt. Ltd.	19MA8WT6870E1ZK	SI-94337	230273.93	inv_049_L1_scan_pdf_heavy.pdf	Chopra Enterprises & Co.	27FUWAF254R1Z6	065223	16417.03
+inv_087_L3_digital_pdf_clean.pdf	Shah Industries Pvt. Ltd.	09VSCEM0942N1ZI	GST/26-27/6190	40104.38	inv_007_L3_digital_pdf_clean.pdf	Shah Industries LLP	07TARFW0064E1ZK	GST/26-27/18555	218131.80
+inv_089_L1_png_clean.png	Desai Enterprises Ltd	27RAVRD0343S1ZJ	INV-2026-09668	13683.60	inv_088_L4_digital_pdf_clean.pdf	Desai Industries Private Limited	27LAJDH6111T1ZM	046788	74852.46
+inv_093_L1_digital_pdf_clean.pdf	Patel Enterprises LLP	36CVFKV5791R1ZK	SI/90477	62951.83	inv_003_L3_jpeg_photo_heavy.jpg	Patel Enterprises & Co.	27FDLWB1677A1ZD	019827	174206.23
+inv_097_L1_jpeg_photo_mild.jpg	NULL	33AWEDB8900T1ZX	GST/26-27/72778	220277.92	inv_094_L2_png_mild.png	NULL	27NRGWK8223D1Z6	GST/26-27/31685	32700.34

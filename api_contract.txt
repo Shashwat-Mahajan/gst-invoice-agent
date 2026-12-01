@@ -1,0 +1,107 @@
+GET /audit
+    params entity_type(query), entity_id(query), action(query), actor_user_id(query), date_from(query), date_to(query), limit(query), offset(query)
+    200 list[AuditLogOut]
+POST /auth/login
+    body application/x-www-form-urlencoded Body_login_auth_login_post
+    200 TokenResponse
+POST /auth/register
+    body application/json RegisterRequest
+    201 TokenResponse
+GET /bank-transactions
+    params match_status(query)
+    200 list[BankTxnOut]
+POST /bank-transactions/upload
+    body multipart/form-data Body_upload_bank_statement_bank_transactions_upload_post
+    201 BankUploadResponse
+GET /exceptions
+    params type(query), severity(query), limit(query)
+    200 ExceptionsResponse
+GET /health
+    200 ?
+GET /invoices
+    params duplicate_status(query)
+    200 list[InvoiceDetail]
+POST /invoices/export
+    200 ?
+POST /invoices/reject
+    body application/json RejectRequest
+    200 RejectResponse
+POST /invoices/reprocess-stuck
+    body application/json StuckRequest
+    200 ReprocessResponse
+POST /invoices/upload
+    body multipart/form-data Body_upload_invoice_invoices_upload_post
+    201 InvoiceUploadResponse
+GET /invoices/{invoice_id}
+    params invoice_id(path)
+    200 InvoiceDetail
+PATCH /invoices/{invoice_id}
+    body application/json InvoiceFieldCorrection
+    params invoice_id(path)
+    200 InvoiceDetail
+POST /invoices/{invoice_id}/approve
+    params invoice_id(path)
+    200 InvoiceDetail
+POST /invoices/{invoice_id}/reprocess
+    params invoice_id(path)
+    200 ReprocessResponse
+POST /reconciliation/run
+    200 ReconRunResponse
+GET /reconciliation/suggestions
+    200 list[SuggestionOut]
+GET /reconciliation/unpaid-invoices
+    params bucket(query)
+    200 UnpaidResponse
+POST /reconciliation/{txn_id}/confirm
+    body application/json ConfirmRequest
+    params txn_id(path)
+    200 BankTxnOut
+POST /reconciliation/{txn_id}/reject
+    params txn_id(path)
+    200 BankTxnOut
+POST /reconciliation/{txn_id}/unmatch
+    params txn_id(path)
+    200 BankTxnOut
+GET /reminders
+    params status(query)
+    200 list[ReminderOut]
+POST /reminders/generate
+    200 ReminderGenerateResponse
+POST /reminders/{reminder_id}/approve
+    params reminder_id(path)
+    200 ReminderOut
+POST /reminders/{reminder_id}/dismiss
+    params reminder_id(path)
+    200 ReminderOut
+
+SCHEMAS
+  AuditLogOut: id*:string, actor_user_id:string|null, action*:string, entity_type*:string, entity_id*:string, before_state:object|null, after_state:object|null, note:string|null, created_at*:string
+  BankTxnOut: id*:string, txn_date*:string, narration*:string, reference:string|null, debit*:string, credit*:string, balance:string|null, match_status*:string, matched_invoice_id:string|null, match_score:string|null, match_kind:string|null, match_reasons:list[string]|null, created_at*:string
+  BankUploadResponse: upload_batch_id*:string, rows_parsed*:integer, inserted*:integer, skipped_already_uploaded*:integer, warnings*:list[string]
+  Body_login_auth_login_post: grant_type:string|null, username*:string, password*:string, scope:string, client_id:string|null, client_secret:string|null
+  Body_upload_bank_statement_bank_transactions_upload_post: file*:string
+  Body_upload_invoice_invoices_upload_post: file*:string
+  ConfirmRequest: invoice_id:string|null, override:boolean, note:string|null
+  ExceptionOut: type*:string, severity*:string, entity_type*:string, entity_id*:string, title*:string, detail*:string, occurred_at:string|null
+  ExceptionsResponse: total*:integer, counts_by_type*:object, counts_by_severity*:object, items*:list[ExceptionOut]
+  InvoiceDetail: id*:string, status*:string, original_filename*:string, supplier_name:string|null, supplier_gstin:string|null, invoice_number:string|null, invoice_date:string|null, payment_terms:string|null, line_items:list[LineItem-Output]|null, cgst_amount:string|null, sgst_amount:string|null, igst_amount:string|null, subtotal_amount:string|null, total_amount:string|null, field_confidence:object|null, gstin_checksum_valid:string|null, totals_reconciled:string|null, duplicate_status:string|null, duplicate_of_invoice_id:string|null, created_at*:string, updated_at*:string
+  InvoiceFieldCorrection: supplier_name:string|null, supplier_gstin:string|null, invoice_number:string|null, invoice_date:string|null, payment_terms:string|null, line_items:list[LineItem-Input]|null, cgst_amount:number|string|null, sgst_amount:number|string|null, igst_amount:number|string|null, subtotal_amount:number|string|null, total_amount:number|string|null
+  InvoiceSummary: id*:string, supplier_name:string|null, invoice_number:string|null, invoice_date:string|null, total_amount:string|null, status*:string
+  InvoiceUploadResponse: id*:string, original_filename*:string, status*:string, message*:string
+  LineItem-Input: description*:string, quantity:number|null, unit_price:number|string|null, amount:number|string|null, hsn_code:string|null
+  LineItem-Output: description*:string, quantity:number|null, unit_price:string|null, amount:string|null, hsn_code:string|null
+  ReconRunResponse: transactions_considered*:integer, invoices_considered*:integer, suggested*:integer, possible*:integer
+  RegisterRequest: organization_name*:string, email*:string, password*:string, full_name:string|null
+  RejectRequest: invoice_ids*:list[string], reason*:string
+  RejectResponse: rejected*:list[string], skipped*:list[SkippedInvoice]
+  ReminderGenerateResponse: created*:integer, skipped_existing*:integer, overdue_invoices*:integer, due_soon_invoices*:integer
+  ReminderOut: id*:string, invoice_id*:string, kind*:string, subject*:string, body*:string, due_date:string|null, due_assumed*:boolean, status*:string, decided_by:string|null, decided_at:string|null, created_at*:string
+  ReprocessResponse: requeued*:list[string], skipped*:list[Skipped], dry_run:boolean
+  Skipped: invoice_id*:string, why*:string
+  SkippedInvoice: invoice_id*:string, why*:string
+  StuckRequest: older_than_minutes:integer, limit:integer, dry_run:boolean
+  SuggestionOut: transaction*:BankTxnOut, invoice:InvoiceSummary|null, band*:string
+  TokenResponse: access_token*:string, token_type:string
+  UnpaidInvoiceOut: invoice_id*:string, status*:string, supplier_name:string|null, invoice_number:string|null, invoice_date:string|null, payment_terms:string|null, total_amount:string|null, due_date:string|null, due_date_assumed*:boolean, days_overdue:integer|null, bucket*:string
+  UnpaidResponse: summary*:UnpaidSummary, items*:list[UnpaidInvoiceOut]
+  UnpaidSummary: count*:integer, total_outstanding*:string, overdue_count*:integer, overdue_amount*:string
